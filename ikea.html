@@ -1,0 +1,5413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0051ba" />
+    <meta
+      name="description"
+      content="IKEA FLOW is a student concept for a calmer, clearer store visit."
+    />
+    <title>IKEA FLOW — Your store, made easier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #0051ba;
+        --deep: #073b87;
+        --yellow: #ffda1a;
+        --ink: #172b4d;
+        --muted: #677386;
+        --line: #e3e8ed;
+        --paper: #fff;
+        --soft: #f4f6f7;
+        --green: #437764;
+        --font: "Manrope", "DM Sans", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: #fff;
+        font-family: var(--font);
+        font-size: 14px;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      a,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #ffcf17;
+        outline-offset: 3px;
+      }
+      .concept-note {
+        position: fixed;
+        z-index: 30;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+        padding: 7px 12px;
+        border-radius: 20px;
+        background: #0b2945dd;
+        color: #fff;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+        backdrop-filter: blur(10px);
+      }
+      .topbar {
+        position: absolute;
+        z-index: 12;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 86px;
+        padding: 0 5.5vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #fff;
+      }
+      .topbar.solid {
+        position: fixed;
+        color: var(--ink);
+        background: #ffffffed;
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+      .topbar {
+        justify-content: flex-start;
+      }
+      .topbar > .button {
+        order: 1;
+        margin-left: 24px;
+        margin-right: 0;
+      }
+      .topbar nav {
+        order: 2;
+        margin-left: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 57px;
+        height: 32px;
+        border-radius: 17px;
+        background: var(--yellow);
+        color: #0c3670;
+        font-size: 13px;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: -0.07em;
+      }
+      .brand-caption {
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+      }
+      .topbar nav {
+        display: flex;
+        gap: 34px;
+      }
+      .topbar nav button,
+      .back-button,
+      .text-button {
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .topbar nav button {
+        opacity: 0.85;
+      }
+      .topbar nav button:hover,
+      .text-button:hover,
+      .back-button:hover {
+        opacity: 0.65;
+      }
+      .button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        min-height: 49px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 800;
+        transition:
+          transform 0.22s,
+          box-shadow 0.22s,
+          background 0.2s;
+      }
+      .button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px #071a3424;
+      }
+      .button span {
+        font-size: 17px;
+      }
+      .button-blue {
+        background: var(--blue);
+        color: #fff;
+      }
+      .button-blue:hover {
+        background: #0646a2;
+      }
+      .button-yellow {
+        background: var(--yellow);
+        color: #112b4e;
+      }
+      .button-outline {
+        border: 1px solid #cbd4df;
+        background: #fff;
+        color: var(--ink);
+      }
+      .button-small {
+        min-height: 40px;
+        padding: 0 16px;
+        font-size: 11px;
+      }
+      .full-button {
+        width: 100%;
+      }
+      .text-button {
+        padding: 10px 0;
+      }
+      .text-button.light {
+        color: #fff;
+      }
+      .screen {
+        display: none;
+        min-height: 100svh;
+        animation: screen-in 0.5s ease both;
+      }
+      .screen.active {
+        display: flex;
+      }
+      @keyframes screen-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero {
+        position: relative;
+        isolation: isolate;
+        min-height: 730px;
+        height: 100svh;
+        max-height: 1100px;
+        align-items: center;
+        overflow: hidden;
+        background: linear-gradient(
+          104deg,
+          #042f6d 0%,
+          #0450a9 46%,
+          #7192a5 100%
+        );
+        color: #fff;
+      }
+      .hero #store-canvas,
+      .hero-vignette {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      .hero-vignette {
+        z-index: 0;
+        background:
+          linear-gradient(
+            90deg,
+            #032d67f2 0%,
+            #063d81dc 32%,
+            #09468168 57%,
+            #06244406 100%
+          ),
+          linear-gradient(0deg, #072b5bc2 0%, transparent 32%);
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        width: min(670px, 60vw);
+        margin: 70px 0 0 11vw;
+      }
+      .eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.17em;
+        font-weight: 800;
+      }
+      .blue-eyebrow {
+        color: var(--blue);
+      }
+      .hero .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #d3e7ff;
+      }
+      .live-dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 100%;
+        background: #73c8aa;
+        box-shadow: 0 0 0 4px #73c8aa27;
+      }
+      .hero h1 {
+        margin: 24px 0 14px;
+        font-size: clamp(54px, 7.3vw, 104px);
+        line-height: 0.91;
+        letter-spacing: -0.075em;
+        font-weight: 800;
+      }
+      .hero h1 em {
+        color: var(--yellow);
+        font-style: normal;
+      }
+      .hero-copy > p {
+        margin: 21px 0 29px;
+        color: #e1eaf4;
+        font-size: 15px;
+      }
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 27px;
+      }
+      .hero-foot {
+        position: absolute;
+        top: min(74vh, 650px);
+        left: 0;
+        display: flex;
+        gap: 35px;
+        color: #d8e4f0a6;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .hero-side-note {
+        position: absolute;
+        z-index: 1;
+        right: 5.5vw;
+        bottom: 10vh;
+        color: #ffffffa8;
+        font-size: 8px;
+        line-height: 1.8;
+        letter-spacing: 0.14em;
+        text-align: right;
+      }
+      .how-screen {
+        min-height: 740px;
+        padding: 145px 11vw 120px;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8vw;
+        background: #f7f8f7;
+      }
+      .how-screen.active {
+        display: flex;
+      }
+      .section-intro {
+        width: min(520px, 48%);
+      }
+      .section-intro h2 {
+        margin: 23px 0 18px;
+        font-size: clamp(40px, 5.3vw, 69px);
+        line-height: 1.03;
+        letter-spacing: -0.065em;
+      }
+      .section-intro h2 span {
+        color: #718096;
+      }
+      .section-intro > p {
+        max-width: 420px;
+        margin: 0 0 26px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .how-steps {
+        width: min(460px, 46%);
+        display: grid;
+        gap: 9px;
+      }
+      .how-steps article {
+        position: relative;
+        min-height: 125px;
+        padding: 22px 28px 20px 84px;
+        border: 1px solid #e5e9ea;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .how-steps article > span {
+        position: absolute;
+        top: 23px;
+        right: 22px;
+        color: #a3aebb;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .step-icon {
+        position: absolute;
+        left: 23px;
+        top: 25px;
+        display: grid;
+        place-items: center;
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #e8f0fb;
+        color: var(--blue);
+        font-size: 21px;
+      }
+      .how-steps h3 {
+        margin: 3px 0 7px;
+        font-size: 15px;
+      }
+      .how-steps p {
+        max-width: 275px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+      .onboarding {
+        display: none;
+        flex-direction: column;
+        padding: 105px 9vw 65px;
+        background: #f8f9f9;
+      }
+      .onboarding.active {
+        display: flex;
+      }
+      .onboard-top {
+        position: absolute;
+        top: 105px;
+        left: 9vw;
+        right: 9vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .back-button {
+        color: var(--ink);
+      }
+      .step-count {
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        color: #8a94a0;
+      }
+      .step-count b {
+        color: var(--blue);
+      }
+      .onboard-heading {
+        max-width: 800px;
+        margin: 42px auto 27px;
+        text-align: center;
+      }
+      .onboard-heading h2 {
+        margin: 14px 0 8px;
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.13;
+        letter-spacing: -0.06em;
+      }
+      .onboard-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .mission-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        max-width: 1120px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .mission-card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        padding: 0;
+        border: 1px solid #e3e8eb;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        transition:
+          transform 0.24s,
+          border-color 0.24s,
+          box-shadow 0.24s;
+      }
+      .mission-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px #162a431a;
+      }
+      .mission-card.selected {
+        border: 2px solid var(--blue);
+        box-shadow: 0 0 0 3px #0051ba13;
+      }
+      .mission-num {
+        position: absolute;
+        z-index: 2;
+        top: 13px;
+        left: 14px;
+        color: #fff;
+        font-size: 9px;
+        font-weight: 800;
+      }
+      .check {
+        position: absolute;
+        z-index: 2;
+        right: 12px;
+        top: 12px;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font-size: 13px;
+        opacity: 0;
+        transform: scale(0.75);
+        transition: 0.2s;
+      }
+      .selected .check {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .room-art {
+        position: relative;
+        display: block;
+        height: 167px;
+        overflow: hidden;
+        background: #d8e5e5;
+      }
+      .room-art:before {
+        content: "";
+        position: absolute;
+        inset: 0 0 31px;
+        background: linear-gradient(140deg, #f4eee0, #e6ded0);
+      }
+      .room-art:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 32px;
+        background: #b59e7e;
+      }
+      .art-living {
+        background: #c2d2cc;
+      }
+      .art-living:before {
+        background: linear-gradient(120deg, #d9e3dd 0 60%, #b7cbc3 60%);
+      }
+      .art-bedroom {
+        background: #d9cdbd;
+      }
+      .art-bedroom:before {
+        background: linear-gradient(140deg, #e8e1d8, #cfc3b3);
+      }
+      .art-dining {
+        background: #d4ded7;
+      }
+      .art-dining:before {
+        background: linear-gradient(140deg, #e5e7dc, #c8d4c9);
+      }
+      .art-kitchen {
+        background: #ccd8d8;
+      }
+      .art-kitchen:before {
+        background: linear-gradient(140deg, #edf0eb, #c9d8d5);
+      }
+      .sofa {
+        position: absolute;
+        bottom: 34px;
+        left: 18%;
+        width: 58%;
+        height: 53px;
+        border-radius: 12px 12px 5px 5px;
+        background: #768f82;
+        box-shadow: inset 0 -9px #627a6e;
+      }
+      .sofa:before,
+      .sofa:after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        width: 38%;
+        height: 28px;
+        border-radius: 6px;
+        background: #8da496;
+      }
+      .sofa:before {
+        left: 6%;
+      }
+      .sofa:after {
+        right: 6%;
+      }
+      .lamp {
+        position: absolute;
+        z-index: 1;
+        bottom: 89px;
+        left: 75%;
+        width: 4px;
+        height: 40px;
+        background: #806d51;
+      }
+      .lamp:before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: -14px;
+        width: 32px;
+        height: 18px;
+        background: #e2ca8a;
+        clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+      }
+      .plant {
+        position: absolute;
+        z-index: 1;
+        bottom: 31px;
+        left: 7%;
+        width: 5px;
+        height: 35px;
+        background: #718b6c;
+      }
+      .plant:before,
+      .plant:after {
+        content: "";
+        position: absolute;
+        top: -13px;
+        left: -10px;
+        width: 19px;
+        height: 28px;
+        border-radius: 100% 0 100% 0;
+        background: #698b73;
+        transform: rotate(-32deg);
+      }
+      .plant:after {
+        left: 2px;
+        transform: rotate(45deg);
+      }
+      .bed {
+        position: absolute;
+        left: 14%;
+        bottom: 33px;
+        width: 70%;
+        height: 59px;
+        border-radius: 8px 8px 2px 2px;
+        background: #9b8b82;
+        box-shadow: inset 0 -10px #806f65;
+      }
+      .bed:before {
+        content: "";
+        position: absolute;
+        left: 9px;
+        right: 9px;
+        top: 8px;
+        height: 18px;
+        border-radius: 5px;
+        background: #f3eee4;
+      }
+      .frame {
+        position: absolute;
+        top: 26px;
+        left: 41%;
+        width: 40px;
+        height: 48px;
+        border: 4px solid #987a59;
+        background: linear-gradient(135deg, #bed2cb, #f0ddbd);
+      }
+      .table {
+        position: absolute;
+        left: 28%;
+        bottom: 43px;
+        width: 46%;
+        height: 9px;
+        background: #987b59;
+      }
+      .table:before {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 15%;
+        height: 43px;
+        width: 6px;
+        background: #81684e;
+        box-shadow: 88px 0 #81684e;
+      }
+      .chair {
+        position: absolute;
+        left: 23%;
+        bottom: 34px;
+        width: 17px;
+        height: 40px;
+        border: 5px solid #85745d;
+        border-bottom: 0;
+      }
+      .chair:after {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 35px;
+        width: 50px;
+        height: 6px;
+        background: #85745d;
+      }
+      .vase {
+        position: absolute;
+        top: 60px;
+        left: 58%;
+        width: 15px;
+        height: 24px;
+        border-radius: 5px 5px 12px 12px;
+        background: #b78667;
+      }
+      .counter {
+        position: absolute;
+        bottom: 33px;
+        left: 8%;
+        width: 84%;
+        height: 28px;
+        background: #85725c;
+      }
+      .counter:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -48px;
+        height: 46px;
+        background: repeating-linear-gradient(
+          90deg,
+          #d2d9d3 0 44px,
+          #bac4bd 44px 47px
+        );
+      }
+      .cabinet {
+        position: absolute;
+        right: 12%;
+        top: 25px;
+        width: 43px;
+        height: 53px;
+        background: #e7e5db;
+        border: 5px solid #aebbb3;
+      }
+      .mission-copy {
+        display: grid;
+        gap: 6px;
+        padding: 14px 15px 17px;
+      }
+      .mission-copy b {
+        font-size: 14px;
+      }
+      .mission-copy small {
+        min-height: 36px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.55;
+      }
+      .onboard-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1120px;
+        width: 100%;
+        margin: 24px auto 0;
+      }
+      .duration-label {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: #778292;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      .duration-label select {
+        padding: 10px 13px;
+        border: 1px solid #dbe1e6;
+        border-radius: 4px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 11px;
+      }
+      .preferences-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .pref-group {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 0;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+      .pref-group legend {
+        grid-column: 1/-1;
+        margin-bottom: 9px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .pref-group legend span {
+        margin-right: 9px;
+        color: var(--blue);
+        font-size: 9px;
+      }
+      .pref-group label {
+        cursor: pointer;
+      }
+      .pref-group input {
+        position: absolute;
+        opacity: 0;
+      }
+      .pref-group label span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 7px;
+        border: 1px solid #e2e7eb;
+        border-radius: 4px;
+        color: #5c6875;
+        text-align: center;
+        font-size: 9px;
+        line-height: 1.4;
+      }
+      .pref-group input:checked + span {
+        border-color: var(--blue);
+        background: #eef4fd;
+        color: var(--blue);
+        font-weight: 800;
+      }
+      .privacy-note {
+        color: #8b96a2;
+        font-size: 10px;
+      }
+      .store-screen {
+        min-height: 100vh;
+        background: #f3f5f5;
+      }
+      .store-screen.active {
+        display: flex;
+      }
+      .side-nav {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 8;
+        display: flex;
+        flex-direction: column;
+        width: 218px;
+        padding: 28px 19px 23px;
+        border-right: 1px solid var(--line);
+        background: #fff;
+      }
+      .side-nav .brand {
+        margin: 3px 0 48px 7px;
+        color: var(--ink);
+      }
+      .side-link {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        width: 100%;
+        padding: 13px 12px;
+        margin: 2px 0;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        color: #667283;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .side-link span {
+        width: 17px;
+        color: #71849b;
+        font-size: 17px;
+      }
+      .side-link.active {
+        background: #eaf1fb;
+        color: var(--blue);
+      }
+      .side-link.active span {
+        color: var(--blue);
+      }
+      .side-progress {
+        margin: 32px 8px 25px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+      .side-progress-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        color: #778394;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .side-progress-top b {
+        color: var(--blue);
+      }
+      .progress-track {
+        height: 5px;
+        overflow: hidden;
+        border-radius: 5px;
+        background: #e6ebef;
+      }
+      .progress-track span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: 5px;
+        background: var(--blue);
+        transition: width 0.55s ease;
+      }
+      .prototype-label {
+        margin-top: auto;
+        padding: 12px 8px;
+        color: #9aa4ae;
+        font-size: 8px;
+        line-height: 1.7;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      .store-main {
+        width: calc(100% - 218px);
+        margin-left: 218px;
+        padding: 45px 4.5vw 40px;
+      }
+      .store-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+      .store-top h2 {
+        margin: 7px 0 0;
+        font-size: clamp(24px, 3vw, 37px);
+        letter-spacing: -0.06em;
+      }
+      .store-top .button {
+        min-height: 40px;
+        font-size: 10px;
+      }
+      .map-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 17px;
+        align-items: stretch;
+      }
+      .map-wrap {
+        overflow: hidden;
+        border: 1px solid #e1e6e9;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .map-toolbar {
+        height: 47px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 17px;
+        border-bottom: 1px solid #edf0f2;
+      }
+      .map-toolbar > span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #778394;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .map-toolbar .live-dot {
+        width: 6px;
+        height: 6px;
+      }
+      .map-toolbar button {
+        width: 29px;
+        height: 27px;
+        margin-left: 4px;
+        border: 1px solid #e0e5e9;
+        border-radius: 4px;
+        background: #fff;
+        color: #43546a;
+        font-size: 16px;
+      }
+      .map-viewport {
+        position: relative;
+        min-height: 585px;
+        overflow: hidden;
+        background: #fbfcfb;
+      }
+      .map-viewport svg {
+        display: block;
+        width: 100%;
+        height: 585px;
+        transition: transform 0.25s;
+        transform-origin: 50% 50%;
+      }
+      .map-legend {
+        position: absolute;
+        left: 16px;
+        bottom: 14px;
+        display: flex;
+        gap: 15px;
+        padding: 9px 12px;
+        border: 1px solid #e9edef;
+        border-radius: 5px;
+        background: #ffffffed;
+        color: #667382;
+        font-size: 8px;
+      }
+      .map-legend span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .legend-route,
+      .legend-current,
+      .legend-done {
+        display: inline-block;
+        width: 10px;
+        height: 4px;
+        border-radius: 3px;
+        background: var(--blue);
+      }
+      .legend-current {
+        width: 8px;
+        height: 8px;
+        background: var(--yellow);
+      }
+      .legend-done {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #6ba48a;
+      }
+      .journey-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 632px;
+        padding: 19px 18px;
+        border: 1px solid #e1e6e9;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .journey-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #5a687a;
+      }
+      .more-button {
+        border: 0;
+        background: none;
+        color: #748398;
+        letter-spacing: 0.1em;
+      }
+      .journey-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 21px 0 18px;
+        padding-bottom: 17px;
+        border-bottom: 1px solid #edf0f2;
+      }
+      .journey-stats div {
+        display: grid;
+        gap: 6px;
+      }
+      .journey-stats small,
+      .next-destination small {
+        color: #929daa;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      .journey-stats b {
+        font-size: 20px;
+        letter-spacing: -0.04em;
+      }
+      .next-destination {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 0 19px;
+      }
+      .destination-icon {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #fff5c7;
+        color: #8f7010;
+        font-size: 19px;
+      }
+      .next-destination > div:last-child {
+        display: grid;
+        gap: 5px;
+      }
+      .next-destination b {
+        font-size: 13px;
+      }
+      .next-destination span {
+        color: #8a95a0;
+        font-size: 9px;
+      }
+      .stop-list {
+        display: grid;
+        gap: 0;
+        overflow: auto;
+        max-height: 285px;
+      }
+      .stop-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 18px 1fr auto;
+        gap: 9px;
+        align-items: start;
+        min-height: 52px;
+        padding: 7px 0;
+      }
+      .stop-row:not(:last-child):before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 23px;
+        bottom: -5px;
+        width: 1px;
+        background: #dbe3e9;
+      }
+      .stop-dot {
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 17px;
+        height: 17px;
+        border: 1px solid #cfd8df;
+        border-radius: 50%;
+        background: #fff;
+        color: #7b8995;
+        font-size: 8px;
+      }
+      .stop-row.current .stop-dot {
+        border: 4px solid var(--yellow);
+        background: var(--blue);
+      }
+      .stop-row.done .stop-dot {
+        border: 0;
+        background: #75a58d;
+        color: #fff;
+      }
+      .stop-row b {
+        font-size: 10px;
+      }
+      .stop-row small {
+        display: block;
+        margin-top: 3px;
+        color: #8b96a2;
+        font-size: 8px;
+      }
+      .stop-row .eta {
+        color: #85909b;
+        font-size: 8px;
+      }
+      .journey-card-actions {
+        display: grid;
+        gap: 2px;
+        margin-top: auto;
+      }
+      .journey-card-actions .button {
+        min-height: 43px;
+        font-size: 10px;
+      }
+      .journey-card-actions .text-button {
+        font-size: 10px;
+      }
+      .route-disclaimer {
+        margin: 10px 0 0;
+        color: #a1aab4;
+        font-size: 8px;
+        line-height: 1.5;
+      }
+      .live-screen {
+        flex-direction: column;
+        min-height: 100svh;
+        padding: 0 5vw 24px;
+        background: #f7f8f8;
+      }
+      .live-screen.active {
+        display: flex;
+      }
+      .live-top {
+        height: 85px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .live-top .button {
+        min-height: 38px;
+        font-size: 9px;
+      }
+      .live-progress-label {
+        width: min(300px, 32vw);
+        display: grid;
+        gap: 7px;
+      }
+      .live-progress-label > span {
+        color: #788392;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      .live-progress-label .progress-track {
+        height: 3px;
+      }
+      .live-room {
+        position: relative;
+        overflow: hidden;
+        flex: 1;
+        min-height: 400px;
+        border-radius: 10px;
+        background: linear-gradient(
+          180deg,
+          #e6e3db 0%,
+          #ede8de 57%,
+          #bcae98 57.3%,
+          #a99880 100%
+        );
+        perspective: 900px;
+      }
+      .room-sun {
+        position: absolute;
+        top: -15%;
+        right: 8%;
+        width: 43%;
+        height: 70%;
+        background: #fff9cf52;
+        filter: blur(15px);
+        transform: skewY(-12deg);
+      }
+      .room-window {
+        position: absolute;
+        top: 9%;
+        right: 13%;
+        width: 29%;
+        height: 42%;
+        display: flex;
+        gap: 3px;
+        padding: 8px;
+        background: #e5e4d9;
+        box-shadow: 0 10px 30px #29331f1c;
+      }
+      .room-window i {
+        flex: 1;
+        background: linear-gradient(140deg, #a9c7c3, #e9e7d8 57%, #bdd0c6);
+      }
+      .room-wall-art {
+        position: absolute;
+        top: 21%;
+        left: 19%;
+        width: 13%;
+        height: 20%;
+        border: 9px solid #b19b7c;
+        background: linear-gradient(145deg, #ced7ca, #eeddb8);
+        box-shadow: 0 5px 10px #0002;
+      }
+      .room-floor {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 44%;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            #aa997f22 0 1px,
+            transparent 1px 90px
+          ),
+          linear-gradient(180deg, #c4b69f, #a99880);
+        transform: perspective(250px) rotateX(8deg);
+        transform-origin: bottom;
+      }
+      .room-rug {
+        position: absolute;
+        bottom: 6%;
+        left: 25%;
+        width: 50%;
+        height: 23%;
+        border-radius: 50%;
+        background: #c7bda8;
+        transform: perspective(150px) rotateX(13deg);
+      }
+      .room-sofa {
+        position: absolute;
+        z-index: 2;
+        bottom: 20%;
+        left: 33%;
+        width: 37%;
+        height: 24%;
+        border-radius: 18px 18px 10px 10px;
+        background: #789084;
+        box-shadow:
+          inset 0 -16px #62796e,
+          0 18px 20px #34382f29;
+      }
+      .room-sofa:before,
+      .room-sofa:after {
+        content: "";
+        position: absolute;
+        top: 12%;
+        width: 16%;
+        height: 82%;
+        border-radius: 13px;
+        background: #6f8579;
+      }
+      .room-sofa:before {
+        left: -7%;
+      }
+      .room-sofa:after {
+        right: -7%;
+      }
+      .room-sofa i,
+      .room-sofa b,
+      .room-sofa em {
+        position: absolute;
+        top: 10%;
+        width: 29%;
+        height: 45%;
+        border-radius: 9px;
+        background: #91a396;
+      }
+      .room-sofa i {
+        left: 5%;
+      }
+      .room-sofa b {
+        left: 36%;
+        background: #84988b;
+      }
+      .room-sofa em {
+        right: 5%;
+      }
+      .room-side-table {
+        position: absolute;
+        z-index: 2;
+        bottom: 20%;
+        left: 19%;
+        width: 10%;
+        height: 5%;
+        background: #a5825c;
+        box-shadow: 0 28px 0 -22px #715d46;
+      }
+      .room-lamp {
+        position: absolute;
+        z-index: 2;
+        bottom: 26%;
+        left: 20%;
+        height: 25%;
+        width: 3px;
+        background: #77664f;
+      }
+      .room-lamp i {
+        position: absolute;
+        top: 0;
+        left: -23px;
+        width: 49px;
+        height: 31px;
+        background: #e6d4a4;
+        clip-path: polygon(17% 0, 83% 0, 100% 100%, 0 100%);
+      }
+      .room-lamp b {
+        position: absolute;
+        bottom: 0;
+        left: -19px;
+        width: 41px;
+        height: 6px;
+        border-radius: 50%;
+        background: #715f48;
+      }
+      .room-plant {
+        position: absolute;
+        z-index: 2;
+        bottom: 13%;
+        right: 20%;
+        width: 7px;
+        height: 24%;
+        background: #836b4e;
+      }
+      .room-plant:after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: -19px;
+        width: 45px;
+        height: 20px;
+        border-radius: 4px 4px 12px 12px;
+        background: #9f8060;
+      }
+      .room-plant i,
+      .room-plant b {
+        position: absolute;
+        top: -25px;
+        left: -18px;
+        width: 28px;
+        height: 64px;
+        border-radius: 100% 0 100% 0;
+        background: #57715e;
+        transform: rotate(-28deg);
+      }
+      .room-plant b {
+        left: 0;
+        transform: rotate(28deg) scale(0.9);
+      }
+      .room-plant i:nth-child(3) {
+        left: -6px;
+        top: -43px;
+        transform: rotate(0deg) scale(0.82);
+      }
+      .room-caption {
+        position: absolute;
+        z-index: 4;
+        left: 5%;
+        bottom: 7%;
+        color: #fff;
+        text-shadow: 0 2px 12px #14241d90;
+      }
+      .room-caption > span,
+      .next-stop-float small {
+        font-size: 8px;
+        letter-spacing: 0.15em;
+        font-weight: 800;
+      }
+      .room-caption h1 {
+        margin: 8px 0;
+        font-size: clamp(36px, 5vw, 64px);
+        letter-spacing: -0.065em;
+      }
+      .room-caption p {
+        margin: 0;
+        font-size: 12px;
+        color: #fff;
+      }
+      .live-you-are {
+        position: absolute;
+        left: 50%;
+        top: 53%;
+        padding: 9px 13px;
+        border-radius: 5px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        box-shadow: 0 5px 18px #0002;
+      }
+      .live-you-are span {
+        margin-left: 5px;
+        color: var(--blue);
+      }
+      .next-stop-float {
+        position: absolute;
+        right: 4%;
+        bottom: 7%;
+        display: grid;
+        gap: 5px;
+        padding: 15px 17px;
+        border: 1px solid #ffffff70;
+        border-radius: 6px;
+        background: #fffdf0e8;
+        box-shadow: 0 10px 25px #26332721;
+      }
+      .next-stop-float b {
+        font-size: 17px;
+      }
+      .next-stop-float span {
+        color: #687581;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      .live-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 96px;
+      }
+      .live-bottom h2 {
+        margin: 7px 0 0;
+        font-size: 18px;
+      }
+      .live-actions {
+        display: flex;
+        gap: 10px;
+      }
+      .live-actions .button {
+        min-height: 43px;
+        font-size: 10px;
+      }
+      .completion-screen {
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 70px 20px;
+        text-align: center;
+        background: radial-gradient(
+          circle at 50% 35%,
+          #fff 0,
+          #f1f5f4 58%,
+          #e7eceb 100%
+        );
+      }
+      .completion-screen.active {
+        display: flex;
+      }
+      .complete-spark {
+        display: grid;
+        place-items: center;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: var(--yellow);
+        color: #1a4076;
+        font-size: 36px;
+        animation: turn 9s linear infinite;
+      }
+      @keyframes turn {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .completion-screen h1 {
+        margin: 19px 0 5px;
+        font-size: clamp(48px, 8vw, 88px);
+        letter-spacing: -0.08em;
+      }
+      .completion-screen > p {
+        margin: 0;
+        color: #6a7683;
+      }
+      .complete-stats {
+        display: flex;
+        gap: 0;
+        margin: 35px 0 26px;
+        border-block: 1px solid #d9e0e1;
+      }
+      .complete-stats div {
+        min-width: 150px;
+        padding: 18px 22px;
+        border-right: 1px solid #d9e0e1;
+        display: grid;
+        gap: 7px;
+      }
+      .complete-stats div:last-child {
+        border: 0;
+      }
+      .complete-stats small {
+        color: #8994a0;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+      .complete-stats b {
+        font-size: 23px;
+      }
+      .complete-route {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+        max-width: 650px;
+        margin-bottom: 30px;
+      }
+      .complete-route span {
+        padding: 7px 10px;
+        border-radius: 20px;
+        background: #e3ece8;
+        color: #456556;
+        font-size: 9px;
+        font-weight: 700;
+      }
+      .complete-actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 50;
+        left: 50%;
+        bottom: 45px;
+        transform: translate(-50%, 12px);
+        padding: 14px 20px;
+        border-radius: 5px;
+        background: #102e51;
+        color: #fff;
+        font-size: 11px;
+        box-shadow: 0 10px 30px #0002;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .adjust-dialog,
+      .pause-dialog,
+      .help-dialog {
+        width: min(480px, 92vw);
+        max-height: 88vh;
+        overflow: auto;
+        padding: 31px;
+        border: 1px solid #e4e9eb;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 28px 80px #1328423d;
+      }
+      .adjust-dialog::backdrop,
+      .pause-dialog::backdrop,
+      .help-dialog::backdrop {
+        background: #0a1a2e85;
+        backdrop-filter: blur(5px);
+      }
+      .adjust-dialog h2,
+      .pause-dialog h2,
+      .help-dialog h2 {
+        margin: 12px 0 20px;
+        font-size: 26px;
+        line-height: 1.13;
+        letter-spacing: -0.05em;
+      }
+      .dialog-close {
+        position: absolute;
+        top: 12px;
+        right: 15px;
+        border: 0;
+        background: none;
+        color: #6f7e8a;
+        font-size: 25px;
+      }
+      .adjust-options {
+        display: grid;
+        gap: 7px;
+      }
+      .adjust-options button {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 3px 10px;
+        padding: 12px;
+        border: 1px solid #e4e9ed;
+        border-radius: 6px;
+        background: #fff;
+        color: var(--ink);
+        text-align: left;
+      }
+      .adjust-options button:hover {
+        border-color: #8baad5;
+        background: #f7faff;
+      }
+      .adjust-options button > span {
+        grid-row: span 2;
+        color: var(--blue);
+        font-size: 17px;
+      }
+      .adjust-options b {
+        font-size: 11px;
+      }
+      .adjust-options small {
+        color: #778390;
+        font-size: 9px;
+      }
+      .pause-dialog {
+        text-align: center;
+      }
+      .pause-glyph {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        margin: 6px auto 18px;
+        border-radius: 50%;
+        background: #eaf1fb;
+        color: var(--blue);
+        font-size: 20px;
+      }
+      .pause-dialog > p,
+      .help-dialog p,
+      .help-dialog li {
+        color: #6b7783;
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .dialog-actions {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .help-dialog ul {
+        padding-left: 19px;
+        margin-bottom: 21px;
+      }
+
+      /* architectural SVG map */
+      .map-floor {
+        fill: #f8f8f4;
+        stroke: #d5d9d7;
+        stroke-width: 3;
+      }
+      .map-wing {
+        fill: #fff;
+        stroke: #d9dfde;
+        stroke-width: 2;
+      }
+      .map-aisle {
+        fill: none;
+        stroke: #e6e9e5;
+        stroke-width: 18;
+        stroke-linecap: round;
+        stroke-dasharray: 1 1;
+      }
+      .map-route {
+        fill: none;
+        stroke: #0051ba;
+        stroke-width: 8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.82;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: route-draw 0.8s ease forwards;
+      }
+      .map-route-dot {
+        fill: #0051ba;
+      }
+      .map-zone {
+        cursor: pointer;
+        transition:
+          filter 0.2s,
+          transform 0.2s;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .map-zone:hover {
+        filter: drop-shadow(0 5px 7px #152b3c2c);
+        transform: translateY(-2px);
+      }
+      .zone-shape {
+        fill: #e8eee8;
+        stroke: #bfcac1;
+        stroke-width: 2;
+        transition: 0.2s;
+      }
+      .map-zone:hover .zone-shape {
+        fill: #dce9e2;
+      }
+      .map-zone.current .zone-shape {
+        fill: #ffeb78;
+        stroke: #c6a900;
+        stroke-width: 3;
+      }
+      .map-zone.done .zone-shape {
+        fill: #d6e7dc;
+        stroke: #82a993;
+      }
+      .zone-icon {
+        font-size: 21px;
+        fill: #354f45;
+        text-anchor: middle;
+      }
+      .zone-label {
+        font-family: var(--font);
+        font-size: 12px;
+        font-weight: 800;
+        fill: #24354a;
+        text-anchor: middle;
+      }
+      .zone-sub {
+        font-family: var(--font);
+        font-size: 8px;
+        fill: #758078;
+        text-anchor: middle;
+      }
+      .map-label {
+        font-family: var(--font);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        fill: #929b9a;
+      }
+      .map-entrance {
+        fill: #0051ba;
+      }
+      .map-entrance-label {
+        fill: #fff;
+        font-family: var(--font);
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .map-warehouse {
+        fill: #e7e7e2;
+        stroke: #d2d4d0;
+        stroke-width: 2;
+      }
+      .route-anim {
+        animation: route-draw 1.1s ease forwards;
+      }
+      @keyframes route-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .hero-copy {
+          width: 65vw;
+          margin-left: 7vw;
+        }
+        .mission-grid {
+          grid-template-columns: repeat(2, 1fr);
+          max-width: 680px;
+        }
+        .onboarding {
+          padding-inline: 6vw;
+        }
+        .onboard-top {
+          left: 6vw;
+          right: 6vw;
+        }
+        .map-layout {
+          grid-template-columns: minmax(0, 1fr) 260px;
+        }
+        .store-main {
+          padding-inline: 3vw;
+        }
+        .side-nav {
+          width: 190px;
+        }
+        .store-main {
+          width: calc(100% - 190px);
+          margin-left: 190px;
+        }
+        .map-viewport,
+        .map-viewport svg {
+          min-height: 520px;
+          height: 520px;
+        }
+        .journey-card {
+          min-height: 567px;
+        }
+        .how-screen {
+          padding-inline: 7vw;
+        }
+      }
+      @media (max-width: 700px) {
+        .concept-note {
+          bottom: 5px;
+          font-size: 7px;
+        }
+        .topbar {
+          height: 68px;
+          padding: 0 18px;
+        }
+        .topbar nav {
+          display: none;
+        }
+        .brand-caption {
+          font-size: 7px;
+        }
+        .topbar > .button {
+          min-height: 37px;
+          padding: 0 11px;
+          font-size: 9px;
+        }
+        .hero {
+          min-height: 720px;
+          height: 100svh;
+        }
+        .hero-copy {
+          width: auto;
+          margin: 50px 21px 0;
+        }
+        .hero h1 {
+          font-size: clamp(54px, 15vw, 83px);
+        }
+        .hero-copy > p {
+          max-width: 250px;
+          font-size: 13px;
+          line-height: 1.6;
+        }
+        .hero-foot {
+          top: auto;
+          bottom: 8vh;
+          gap: 13px;
+          font-size: 7px;
+        }
+        .hero-side-note {
+          right: 20px;
+          bottom: 17vh;
+          font-size: 7px;
+        }
+        .hero-vignette {
+          background:
+            linear-gradient(90deg, #032d67e8, #063d81b0 70%, #0946815b),
+            linear-gradient(0deg, #072b5bc2, transparent 35%);
+        }
+        .how-screen.active {
+          display: block;
+          padding: 105px 22px 55px;
+        }
+        .section-intro {
+          width: 100%;
+        }
+        .section-intro h2 {
+          font-size: 46px;
+        }
+        .how-steps {
+          width: 100%;
+          margin-top: 38px;
+        }
+        .onboarding {
+          padding: 97px 18px 30px;
+        }
+        .onboard-top {
+          top: 82px;
+          left: 18px;
+          right: 18px;
+        }
+        .onboard-heading {
+          margin: 44px auto 20px;
+        }
+        .onboard-heading h2 {
+          font-size: 30px;
+        }
+        .onboard-heading p {
+          font-size: 11px;
+          line-height: 1.6;
+        }
+        .mission-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 9px;
+        }
+        .room-art {
+          height: 115px;
+        }
+        .mission-copy {
+          padding: 10px;
+        }
+        .mission-copy b {
+          font-size: 12px;
+        }
+        .mission-copy small {
+          font-size: 9px;
+          min-height: 40px;
+        }
+        .mission-num {
+          top: 9px;
+          left: 10px;
+        }
+        .onboard-footer {
+          align-items: stretch;
+          gap: 10px;
+          margin-top: 15px;
+        }
+        .onboard-footer .button {
+          padding: 0 14px;
+          gap: 8px;
+        }
+        .duration-label {
+          display: grid;
+          gap: 5px;
+          font-size: 7px;
+          letter-spacing: 0.04em;
+        }
+        .duration-label select {
+          max-width: 155px;
+          padding: 9px;
+          font-size: 9px;
+        }
+        .preferences-grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .pref-group {
+          padding: 11px;
+          gap: 5px;
+        }
+        .pref-group label span {
+          min-height: 40px;
+          font-size: 8px;
+        }
+        .privacy-note {
+          max-width: 170px;
+          font-size: 8px;
+          line-height: 1.5;
+        }
+        .store-screen.active {
+          display: block;
+        }
+        .side-nav {
+          position: fixed;
+          top: auto;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 62px;
+          padding: 4px 6px;
+          flex-direction: row;
+          justify-content: space-around;
+          border-top: 1px solid var(--line);
+          border-right: 0;
+        }
+        .side-nav .brand,
+        .side-progress,
+        .prototype-label {
+          display: none;
+        }
+        .side-link {
+          width: auto;
+          flex-direction: column;
+          justify-content: center;
+          gap: 1px;
+          padding: 5px 8px;
+          font-size: 8px;
+        }
+        .side-link span {
+          height: 20px;
+          text-align: center;
+          font-size: 17px;
+        }
+        .store-main {
+          width: 100%;
+          margin: 0;
+          padding: 26px 12px 80px;
+        }
+        .store-top {
+          align-items: center;
+        }
+        .store-top h2 {
+          font-size: 23px;
+        }
+        .store-top .eyebrow {
+          font-size: 7px;
+        }
+        .store-top .button {
+          padding: 0 10px;
+          gap: 7px;
+          font-size: 8px;
+        }
+        .map-layout {
+          grid-template-columns: 1fr;
+          gap: 11px;
+        }
+        .map-viewport,
+        .map-viewport svg {
+          min-height: 390px;
+          height: 390px;
+        }
+        .map-legend {
+          left: 7px;
+          bottom: 7px;
+          gap: 8px;
+          padding: 7px;
+          font-size: 7px;
+        }
+        .map-legend span {
+          gap: 3px;
+        }
+        .journey-card {
+          min-height: 0;
+          padding: 14px;
+        }
+        .journey-card .stop-list {
+          max-height: 185px;
+        }
+        .journey-card-actions {
+          margin-top: 8px;
+        }
+        .live-screen {
+          padding: 0 12px 72px;
+        }
+        .live-top {
+          height: 66px;
+        }
+        .live-top .button {
+          min-height: 35px;
+          padding: 0 9px;
+          gap: 7px;
+          font-size: 8px;
+        }
+        .live-progress-label {
+          width: 25vw;
+        }
+        .live-progress-label > span {
+          font-size: 7px;
+        }
+        .live-room {
+          min-height: 58svh;
+          border-radius: 6px;
+        }
+        .room-window {
+          right: 9%;
+          width: 37%;
+          height: 37%;
+        }
+        .room-wall-art {
+          left: 9%;
+          width: 19%;
+          height: 16%;
+          border-width: 5px;
+        }
+        .room-sofa {
+          left: 26%;
+          width: 49%;
+          bottom: 23%;
+          height: 20%;
+        }
+        .room-side-table {
+          left: 11%;
+          bottom: 23%;
+        }
+        .room-lamp {
+          left: 13%;
+          bottom: 30%;
+        }
+        .room-plant {
+          right: 10%;
+          bottom: 14%;
+        }
+        .room-caption {
+          left: 6%;
+          bottom: 5%;
+        }
+        .room-caption h1 {
+          font-size: 37px;
+        }
+        .room-caption p {
+          max-width: 210px;
+          font-size: 10px;
+          line-height: 1.5;
+        }
+        .live-you-are {
+          top: 49%;
+          left: 44%;
+          font-size: 7px;
+        }
+        .next-stop-float {
+          right: 3%;
+          bottom: 5%;
+          padding: 9px 10px;
+          gap: 3px;
+        }
+        .next-stop-float b {
+          font-size: 12px;
+        }
+        .next-stop-float span {
+          font-size: 6px;
+        }
+        .live-bottom {
+          display: block;
+          padding: 15px 0;
+        }
+        .live-bottom h2 {
+          font-size: 14px;
+        }
+        .live-actions {
+          margin-top: 11px;
+        }
+        .live-actions .button {
+          flex: 1;
+          min-height: 39px;
+          padding: 0 8px;
+          gap: 6px;
+          font-size: 8px;
+        }
+        .complete-stats {
+          width: 100%;
+          margin: 28px 0 22px;
+        }
+        .complete-stats div {
+          min-width: 0;
+          flex: 1;
+          padding: 14px 7px;
+        }
+        .complete-stats small {
+          font-size: 6px;
+        }
+        .complete-stats b {
+          font-size: 18px;
+        }
+        .complete-actions {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .complete-actions .button {
+          min-height: 44px;
+        }
+        .adjust-dialog,
+        .pause-dialog,
+        .help-dialog {
+          padding: 24px 18px;
+        }
+        .adjust-dialog h2,
+        .pause-dialog h2,
+        .help-dialog h2 {
+          font-size: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      .confetti-bit {
+        position: absolute;
+        top: -16px;
+        z-index: 2;
+        width: 7px;
+        height: 12px;
+        border-radius: 2px;
+        animation: confetti-fall 2.6s cubic-bezier(0.2, 0.7, 0.4, 1)
+          var(--delay) forwards;
+        pointer-events: none;
+      }
+      @keyframes confetti-fall {
+        to {
+          transform: translate(var(--drift), 105vh) rotate(650deg);
+          opacity: 0;
+        }
+      }
+      /* Nori: the little store companion and the walk-in showroom */
+      .walkthrough {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        overflow: hidden;
+        background: #b8c5c4;
+        color: #fff;
+      }
+      .walkthrough.active {
+        display: block;
+        animation: walk-in 0.8s ease both;
+      }
+      @keyframes walk-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      #walk-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .walk-shade {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, #102b4ec9, transparent 48%),
+          linear-gradient(0deg, #102b4e94, transparent 30%, #102b4e52);
+      }
+      .walk-head {
+        position: absolute;
+        inset: 24px 5vw auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .walk-head .brand {
+        color: #fff;
+      }
+      .walk-exit {
+        padding: 10px 14px;
+        border: 1px solid #ffffff76;
+        border-radius: 4px;
+        background: #ffffff14;
+        color: #fff;
+        font-size: 11px;
+      }
+      .walk-hint {
+        position: absolute;
+        left: 8vw;
+        top: 26%;
+        max-width: 340px;
+      }
+      .walk-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.16em;
+        font-weight: 800;
+        color: var(--yellow);
+      }
+      .walk-hint h2 {
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 0.98;
+        letter-spacing: -0.07em;
+        margin: 15px 0;
+      }
+      .walk-hint p {
+        font-size: 13px;
+        line-height: 1.8;
+        color: #e5edf2;
+      }
+      .key-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 20px;
+      }
+      .key-row div {
+        display: grid;
+        grid-template-columns: repeat(3, 34px);
+        gap: 4px;
+      }
+      .key-row div i:first-child {
+        grid-column: 2;
+      }
+      .key-row i {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 31px;
+        border: 1px solid #ffffff76;
+        border-radius: 4px;
+        background: #ffffff20;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 800;
+      }
+      .walk-scene-label {
+        position: absolute;
+        right: 5vw;
+        top: 34px;
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        font-weight: 800;
+        color: #fff;
+      }
+      .walk-controls {
+        display: none;
+        position: absolute;
+        right: 20px;
+        bottom: 105px;
+        gap: 5px;
+      }
+      .walk-controls div {
+        display: grid;
+        grid-template-columns: repeat(3, 42px);
+        gap: 4px;
+      }
+      .walk-controls div button:first-child {
+        grid-column: 2;
+      }
+      .walk-controls button {
+        width: 42px;
+        height: 40px;
+        border: 1px solid #ffffff91;
+        border-radius: 6px;
+        background: #102b4e70;
+        color: white;
+        font-size: 17px;
+        touch-action: none;
+      }
+      .walk-continue {
+        position: absolute;
+        left: 8vw;
+        bottom: 8vh;
+      }
+      .walk-guide {
+        position: absolute;
+        right: 5vw;
+        bottom: 8vh;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px 16px;
+        border: 1px solid #ffffff55;
+        border-radius: 8px;
+        background: #102b4e99;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px #122b3c33;
+      }
+      .guide-face {
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        background: var(--yellow);
+        color: var(--blue);
+        font-size: 23px;
+      }
+      .walk-guide b,
+      .walk-guide small {
+        display: block;
+      }
+      .walk-guide b {
+        font-size: 12px;
+      }
+      .walk-guide small {
+        margin-top: 3px;
+        color: #d5e1e8;
+        font-size: 9px;
+      }
+      .companion {
+        position: fixed;
+        z-index: 18;
+        right: 23px;
+        bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 290px;
+        padding: 9px 13px 9px 9px;
+        border: 1px solid #e1e7eb;
+        border-radius: 50px;
+        background: #fffffff2;
+        color: var(--ink);
+        text-align: left;
+        box-shadow: 0 9px 28px #1c34431c;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .companion:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 13px 32px #1c34432b;
+      }
+      .companion-avatar {
+        position: relative;
+        display: block;
+        width: 37px;
+        height: 37px;
+        flex: 0 0 37px;
+        border-radius: 50%;
+        background: var(--yellow);
+        box-shadow: inset -4px -4px #e8bd05;
+      }
+      .companion-avatar:before,
+      .companion-avatar:after {
+        content: "";
+        position: absolute;
+        top: -3px;
+        width: 10px;
+        height: 12px;
+        border-radius: 80% 80% 20% 20%;
+        background: #ffda1a;
+        border: 1px solid #e5bb02;
+      }
+      .companion-avatar:before {
+        left: 4px;
+        transform: rotate(-25deg);
+      }
+      .companion-avatar:after {
+        right: 4px;
+        transform: rotate(25deg);
+      }
+      .companion-avatar i,
+      .companion-avatar b {
+        position: absolute;
+        top: 15px;
+        width: 4px;
+        height: 6px;
+        border-radius: 50%;
+        background: #17385a;
+      }
+      .companion-avatar i {
+        left: 11px;
+      }
+      .companion-avatar b {
+        right: 11px;
+      }
+      .companion-avatar em {
+        position: absolute;
+        left: 15px;
+        top: 24px;
+        width: 8px;
+        height: 4px;
+        border-bottom: 2px solid #17385a;
+        border-radius: 50%;
+      }
+      .companion-copy b,
+      .companion-copy small {
+        display: block;
+      }
+      .companion-copy b {
+        font-size: 10px;
+      }
+      .companion-copy small {
+        max-width: 185px;
+        margin-top: 2px;
+        color: #687787;
+        font-size: 9px;
+        line-height: 1.3;
+      }
+      .companion-wave {
+        color: #cda900;
+        margin-left: auto;
+      }
+      .companion.pop {
+        animation: companion-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes companion-pop {
+        50% {
+          transform: scale(1.08) translateY(-5px);
+        }
+      }
+      @media (max-width: 700px) {
+        .walk-hint {
+          left: 22px;
+          top: 20%;
+          right: 20px;
+        }
+        .walk-hint h2 {
+          font-size: 45px;
+        }
+        .walk-hint p {
+          font-size: 11px;
+        }
+        .walk-scene-label {
+          top: 82px;
+          right: 18px;
+          font-size: 7px;
+        }
+        .walk-controls {
+          display: grid;
+        }
+        .walk-continue {
+          left: 18px;
+          bottom: 27px;
+          min-height: 43px;
+          font-size: 10px;
+        }
+        .walk-guide {
+          right: 17px;
+          bottom: 30px;
+          padding: 7px 10px;
+        }
+        .walk-guide small {
+          max-width: 125px;
+        }
+        .walk-head {
+          inset: 16px 17px auto;
+        }
+        .companion {
+          right: 12px;
+          bottom: 75px;
+          max-width: 245px;
+        }
+        .companion-copy small {
+          max-width: 150px;
+        }
+      }
+      /* Make Nori’s welcome feel like a real, readable companion message. */
+      .companion {
+        right: 28px;
+        bottom: 27px;
+        z-index: 22;
+        width: min(460px, calc(100vw - 40px));
+        max-width: 460px;
+        min-height: 148px;
+        gap: 16px;
+        padding: 17px 22px 17px 14px;
+        border: 2px solid #d9e5ef;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 18px 48px #102b4e35;
+        text-align: left;
+        white-space: normal;
+      }
+      .companion:after {
+        content: "";
+        position: absolute;
+        right: 36px;
+        bottom: -10px;
+        width: 18px;
+        height: 18px;
+        background: #fff;
+        border-right: 2px solid #d9e5ef;
+        border-bottom: 2px solid #d9e5ef;
+        transform: rotate(45deg);
+      }
+      .companion-avatar {
+        position: relative;
+        display: block;
+        width: 108px;
+        height: 112px;
+        flex: 0 0 108px;
+        border-radius: 0;
+        background:
+          radial-gradient(ellipse at 50% 90%, #0751ba 0 26px, transparent 27px),
+          radial-gradient(circle at 50% 39%, #ffda1a 0 37px, transparent 38px);
+        box-shadow: none;
+        filter: drop-shadow(0 5px 3px #102b4e20);
+      }
+      .companion-avatar:before,
+      .companion-avatar:after {
+        top: 5px;
+        width: 23px;
+        height: 29px;
+        border: 2px solid #e1b800;
+        border-radius: 85% 85% 24% 24%;
+        background: #ffda1a;
+        z-index: -1;
+      }
+      .companion-avatar:before {
+        left: 17px;
+        transform: rotate(-25deg);
+      }
+      .companion-avatar:after {
+        right: 17px;
+        transform: rotate(25deg);
+      }
+      .companion-avatar i,
+      .companion-avatar b {
+        top: 39px;
+        width: 7px;
+        height: 10px;
+        background: #17385a;
+      }
+      .companion-avatar i {
+        left: 35px;
+      }
+      .companion-avatar b {
+        right: 35px;
+      }
+      .companion-avatar em {
+        left: 46px;
+        top: 57px;
+        width: 16px;
+        height: 8px;
+        border-bottom: 3px solid #17385a;
+      }
+      .companion-copy {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        padding: 5px 0;
+      }
+      .companion-copy b {
+        font-size: 18px;
+        line-height: 1.15;
+        color: #15375b;
+      }
+      .companion-copy b:after {
+        content: " · YOUR STORE COMPANION";
+        font-size: 8px;
+        letter-spacing: 0.1em;
+        color: #788899;
+        vertical-align: middle;
+      }
+      .companion-copy small {
+        display: block;
+        max-width: none;
+        margin-top: 9px;
+        color: #34485d;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 600;
+      }
+      .companion-wave {
+        align-self: flex-start;
+        margin-top: 9px;
+        font-size: 21px;
+        color: #c7a500;
+      }
+      .companion.pop {
+        animation: companion-arrive 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes companion-arrive {
+        0% {
+          opacity: 0.35;
+          transform: translateY(22px) scale(0.92);
+        }
+        65% {
+          transform: translateY(-5px) scale(1.025);
+        }
+        100% {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .walk-guide {
+        min-width: 340px;
+        min-height: 94px;
+        padding: 15px 20px;
+        border: 2px solid #ffffff75;
+        border-radius: 18px;
+        background: #102b4edb;
+        box-shadow: 0 16px 40px #06193260;
+      }
+      .walk-guide .guide-face {
+        position: relative;
+        width: 65px;
+        height: 65px;
+        flex: 0 0 65px;
+        border: 3px solid #f4c900;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 50% 42%,
+          #ffda1a 0 30px,
+          #ecc400 31px
+        );
+        font-size: 0;
+        box-shadow: 0 4px 12px #071d3b65;
+      }
+      .walk-guide .guide-face:before,
+      .walk-guide .guide-face:after {
+        content: "";
+        position: absolute;
+        top: -10px;
+        width: 19px;
+        height: 24px;
+        border: 2px solid #e2bd10;
+        border-radius: 80% 80% 15% 15%;
+        background: #ffda1a;
+      }
+      .walk-guide .guide-face:before {
+        left: 5px;
+        transform: rotate(-25deg);
+      }
+      .walk-guide .guide-face:after {
+        right: 5px;
+        transform: rotate(25deg);
+      }
+      .walk-guide span:last-child {
+        font-size: 15px;
+      }
+      .walk-guide b {
+        font-size: 16px;
+      }
+      .walk-guide small {
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      @media (max-width: 700px) {
+        .companion {
+          right: 12px;
+          bottom: 74px;
+          width: calc(100vw - 24px);
+          max-width: none;
+          min-height: 112px;
+          gap: 10px;
+          padding: 10px 13px 10px 8px;
+          border-radius: 17px;
+        }
+        .companion:after {
+          right: 26px;
+          width: 13px;
+          height: 13px;
+          bottom: -8px;
+        }
+        .companion-avatar {
+          width: 76px;
+          height: 84px;
+          flex-basis: 76px;
+          background:
+            radial-gradient(
+              ellipse at 50% 91%,
+              #0751ba 0 20px,
+              transparent 21px
+            ),
+            radial-gradient(circle at 50% 39%, #ffda1a 0 28px, transparent 29px);
+        }
+        .companion-avatar:before,
+        .companion-avatar:after {
+          top: 6px;
+          width: 18px;
+          height: 22px;
+        }
+        .companion-avatar:before {
+          left: 10px;
+        }
+        .companion-avatar:after {
+          right: 10px;
+        }
+        .companion-avatar i,
+        .companion-avatar b {
+          top: 30px;
+          width: 5px;
+          height: 7px;
+        }
+        .companion-avatar i {
+          left: 25px;
+        }
+        .companion-avatar b {
+          right: 25px;
+        }
+        .companion-avatar em {
+          left: 33px;
+          top: 44px;
+          width: 12px;
+          height: 6px;
+          border-bottom-width: 2px;
+        }
+        .companion-copy b {
+          font-size: 15px;
+        }
+        .companion-copy b:after {
+          display: block;
+          margin-top: 3px;
+          font-size: 7px;
+        }
+        .companion-copy small {
+          margin-top: 5px;
+          font-size: 12px;
+          line-height: 1.35;
+        }
+        .companion-wave {
+          font-size: 17px;
+        }
+        .walk-guide {
+          right: 14px;
+          bottom: 80px;
+          min-width: 0;
+          min-height: 75px;
+          padding: 9px 12px;
+        }
+        .walk-guide .guide-face {
+          width: 53px;
+          height: 53px;
+          flex-basis: 53px;
+        }
+        .walk-guide .guide-face:before,
+        .walk-guide .guide-face:after {
+          width: 15px;
+          height: 18px;
+        }
+        .walk-guide b {
+          font-size: 13px;
+        }
+        .walk-guide small {
+          font-size: 10px;
+        }
+      }
+      /* Keep Nori clear of the mission slide's lower-right Continue action. */
+      .mission-open .companion {
+        top: 94px;
+        right: 22px;
+        bottom: auto;
+        width: 370px;
+        min-height: 116px;
+        padding: 10px 15px 10px 8px;
+        gap: 9px;
+        border-radius: 17px;
+        transform: none;
+      }
+      .mission-open .companion-avatar {
+        width: 83px;
+        height: 88px;
+        flex-basis: 83px;
+        background:
+          radial-gradient(ellipse at 50% 91%, #0751ba 0 21px, transparent 22px),
+          radial-gradient(circle at 50% 39%, #ffda1a 0 29px, transparent 30px);
+      }
+      .mission-open .companion-avatar:before {
+        left: 12px;
+      }
+      .mission-open .companion-avatar:after {
+        right: 12px;
+      }
+      .mission-open .companion-avatar i,
+      .mission-open .companion-avatar b {
+        top: 31px;
+      }
+      .mission-open .companion-avatar i {
+        left: 27px;
+      }
+      .mission-open .companion-avatar b {
+        right: 27px;
+      }
+      .mission-open .companion-avatar em {
+        left: 35px;
+        top: 46px;
+      }
+      .mission-open .companion-copy b {
+        font-size: 15px;
+      }
+      .mission-open .companion-copy b:after {
+        display: block;
+        margin-top: 2px;
+        font-size: 7px;
+      }
+      .mission-open .companion-copy small {
+        margin-top: 4px;
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      .mission-open .companion-wave {
+        font-size: 15px;
+      }
+      .mission-open #screen-mission .step-count {
+        visibility: hidden;
+      }
+      @media (max-width: 700px) {
+        .mission-open .companion {
+          top: 74px;
+          right: 12px;
+          bottom: auto;
+          width: calc(100vw - 24px);
+          max-width: none;
+          min-height: 99px;
+          padding: 7px 11px 7px 5px;
+          gap: 7px;
+        }
+        .mission-open .companion-avatar {
+          width: 70px;
+          height: 76px;
+          flex-basis: 70px;
+          background:
+            radial-gradient(
+              ellipse at 50% 91%,
+              #0751ba 0 18px,
+              transparent 19px
+            ),
+            radial-gradient(circle at 50% 39%, #ffda1a 0 25px, transparent 26px);
+        }
+        .mission-open .companion-avatar:before,
+        .mission-open .companion-avatar:after {
+          top: 7px;
+          width: 15px;
+          height: 18px;
+        }
+        .mission-open .companion-avatar:before {
+          left: 9px;
+        }
+        .mission-open .companion-avatar:after {
+          right: 9px;
+        }
+        .mission-open .companion-avatar i,
+        .mission-open .companion-avatar b {
+          top: 28px;
+          width: 4px;
+          height: 6px;
+        }
+        .mission-open .companion-avatar i {
+          left: 23px;
+        }
+        .mission-open .companion-avatar b {
+          right: 23px;
+        }
+        .mission-open .companion-avatar em {
+          left: 30px;
+          top: 41px;
+          width: 10px;
+          height: 5px;
+        }
+        .mission-open .companion-copy small {
+          font-size: 10px;
+        }
+        .mission-open #screen-mission .step-count {
+          visibility: hidden;
+        }
+      }
+      /* The companion bubble can be repositioned by dragging anywhere on it. */
+      .companion {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      .companion.dragging {
+        cursor: grabbing;
+        transform: none !important;
+        transition: none;
+        z-index: 35;
+        box-shadow: 0 22px 55px #102b4e4a;
+      }
+      .companion:before {
+        content: "DRAG TO MOVE";
+        position: absolute;
+        right: 12px;
+        top: -18px;
+        padding: 3px 7px;
+        border-radius: 4px;
+        background: #0751ba;
+        color: #fff;
+        font-size: 7px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        box-shadow: 0 2px 7px #102b4e26;
+        pointer-events: none;
+      }
+      .companion.dragging:after {
+        opacity: 0;
+      }
+      /* Keep page actions to the left and Nuri's help panel on the right. */
+      .hero-actions,
+      .onboard-footer,
+      .store-top,
+      .live-top,
+      .live-bottom,
+      .complete-actions {
+        justify-content: flex-start;
+      }
+      .hero-side-note {
+        right: min(390px, 33vw);
+      }
+      .how-screen {
+        padding-right: min(390px, 33vw);
+      }
+      #screen-complete {
+        padding-right: min(390px, 33vw);
+      }
+      .next-stop-float {
+        right: auto;
+        left: 4%;
+      }
+      .onboard-footer {
+        flex-wrap: wrap;
+        gap: 14px 24px;
+      }
+      .store-top .button {
+        margin-left: 0;
+      }
+      .map-toolbar {
+        justify-content: flex-start;
+        gap: 18px;
+      }
+      .journey-card-head {
+        justify-content: flex-start;
+        gap: 14px;
+      }
+      .live-top {
+        gap: 24px;
+      }
+      .live-top .live-progress-label {
+        margin-right: 0;
+      }
+      .live-bottom {
+        gap: 22px;
+      }
+      .complete-actions {
+        align-self: flex-start;
+      }
+      .mission-open .onboard-heading {
+        width: calc(100% - min(360px, 30vw));
+        max-width: 800px;
+        margin-left: 0;
+        margin-right: min(360px, 30vw);
+        text-align: left;
+      }
+      .mission-open .mission-grid {
+        width: calc(100% - min(360px, 30vw));
+        max-width: 1120px;
+        margin-left: 0;
+      }
+      .mission-open .onboard-footer {
+        width: calc(100% - min(360px, 30vw));
+        margin-left: 0;
+        margin-right: min(360px, 30vw);
+      }
+      #screen-preferences .onboard-heading,
+      #screen-preferences .preferences-grid,
+      #screen-preferences .onboard-footer {
+        width: calc(100% - min(360px, 30vw));
+        margin-left: 0;
+        margin-right: min(360px, 30vw);
+      }
+      #screen-preferences .onboard-heading {
+        text-align: left;
+      }
+      #screen-journey .store-main {
+        padding-right: min(370px, 31vw);
+      }
+      .walk-controls {
+        left: 22px;
+        right: auto;
+        margin: 0;
+      }
+      .walk-controls div {
+        margin-left: 0;
+      }
+      .walk-guide {
+        display: none;
+      }
+      .walk-exit {
+        margin-right: auto;
+      }
+      .nuri-assistant {
+        position: fixed;
+        z-index: 45;
+        top: 50%;
+        right: clamp(14px, 2.4vw, 36px);
+        transform: translateY(-50%);
+        width: min(340px, 28vw);
+        padding: 17px;
+        border: 1px solid #dce5ec;
+        border-radius: 18px;
+        background: #fffffff5;
+        color: var(--ink);
+        box-shadow: 0 18px 52px #102b4e30;
+        backdrop-filter: blur(12px);
+      }
+      .nuri-head {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e8edf0;
+      }
+      .nuri-head .companion-avatar {
+        width: 47px;
+        height: 47px;
+        flex-basis: 47px;
+        box-shadow: inset -4px -4px #e8bd05;
+      }
+      .nuri-head .companion-avatar i,
+      .nuri-head .companion-avatar b {
+        top: 19px;
+      }
+      .nuri-head .companion-avatar i {
+        left: 15px;
+      }
+      .nuri-head .companion-avatar b {
+        right: 15px;
+      }
+      .nuri-head .companion-avatar em {
+        left: 19px;
+        top: 29px;
+      }
+      .nuri-name {
+        display: grid;
+        gap: 3px;
+      }
+      .nuri-name b {
+        font-size: 14px;
+      }
+      .nuri-name small {
+        color: #738194;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      .nuri-message {
+        min-height: 90px;
+        max-height: 30vh;
+        overflow: auto;
+        margin: 12px 0;
+        color: #3c4d61;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+      .nuri-question {
+        display: flex;
+        gap: 7px;
+        padding-top: 10px;
+        border-top: 1px solid #e8edf0;
+      }
+      .nuri-question input {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 11px;
+        border: 1px solid #dce3e9;
+        border-radius: 7px;
+        color: var(--ink);
+        font: inherit;
+        font-size: 11px;
+      }
+      .nuri-question button {
+        width: 39px;
+        border: 0;
+        border-radius: 7px;
+        background: var(--blue);
+        color: #fff;
+        font-size: 18px;
+      }
+      .nuri-question button:hover {
+        background: var(--deep);
+      }
+      .nuri-status {
+        margin: 8px 0 0;
+        color: #8793a0;
+        font-size: 9px;
+      }
+      .walking-store .nuri-assistant {
+        top: auto;
+        right: 22px;
+        bottom: 22px;
+        transform: none;
+        width: min(380px, 32vw);
+        background: #fffffff7;
+      }
+      .walking-store .nuri-message {
+        min-height: 54px;
+      }
+      @media (max-width: 900px) {
+        #screen-journey .store-main {
+          padding-right: 340px;
+        }
+        #screen-journey .map-layout {
+          grid-template-columns: 1fr;
+        }
+        .nuri-assistant {
+          top: auto;
+          right: 12px;
+          bottom: 12px;
+          transform: none;
+          width: min(320px, 42vw);
+        }
+        .walking-store .nuri-assistant {
+          right: 12px;
+          bottom: 12px;
+          width: min(340px, 45vw);
+        }
+      }
+      @media (max-width: 600px) {
+        .hero-side-note {
+          right: 20px;
+        }
+        .how-screen {
+          padding-right: 22px;
+        }
+        #screen-complete {
+          padding-right: 20px;
+        }
+        .screen.active {
+          padding-bottom: 250px;
+        }
+        .mission-open .onboard-heading,
+        .mission-open .mission-grid,
+        .mission-open .onboard-footer {
+          margin-right: 0;
+        }
+        .mission-open .onboard-heading {
+          text-align: left;
+        }
+        .mission-open .onboard-heading,
+        .mission-open .mission-grid,
+        .mission-open .onboard-footer,
+        #screen-preferences .onboard-heading,
+        #screen-preferences .preferences-grid,
+        #screen-preferences .onboard-footer {
+          width: 100%;
+        }
+        #screen-preferences .onboard-heading,
+        #screen-preferences .preferences-grid,
+        #screen-preferences .onboard-footer {
+          margin-right: 0;
+        }
+        #screen-journey .store-main {
+          padding-right: 12px;
+        }
+        .nuri-assistant,
+        .walking-store .nuri-assistant {
+          right: 10px;
+          bottom: 10px;
+          width: min(300px, calc(100vw - 20px));
+          padding: 12px;
+        }
+        .nuri-message {
+          min-height: 56px;
+          max-height: 18vh;
+          margin: 8px 0;
+          font-size: 11px;
+        }
+        .nuri-head .companion-avatar {
+          width: 39px;
+          height: 39px;
+          flex-basis: 39px;
+        }
+        .nuri-head .companion-avatar i,
+        .nuri-head .companion-avatar b {
+          top: 16px;
+        }
+        .nuri-head .companion-avatar i {
+          left: 12px;
+        }
+        .nuri-head .companion-avatar b {
+          right: 12px;
+        }
+        .nuri-head .companion-avatar em {
+          left: 15px;
+          top: 25px;
+        }
+        .walk-controls {
+          left: 12px;
+          right: auto;
+          bottom: 145px;
+        }
+        .walk-continue {
+          left: 12px;
+          bottom: 20px;
+        }
+        .walking-store .walk-continue {
+          bottom: 20px;
+        }
+        .walk-exit {
+          margin-right: auto;
+        }
+      }
+      @media (max-width: 480px) {
+        /* Nuri gets a compact, separate top-right lane on phone screens. */
+        .nuri-assistant,
+        .walking-store .nuri-assistant {
+          top: 72px;
+          right: 8px;
+          bottom: auto;
+          transform: none;
+          width: min(180px, calc(100vw - 24px));
+          min-height: 0;
+          padding: 8px;
+          border-radius: 13px;
+        }
+        .nuri-head { gap: 7px; padding-bottom: 7px; }
+        .nuri-head .companion-avatar {
+          width: 31px;
+          height: 34px;
+          flex-basis: 31px;
+          background:
+            radial-gradient(ellipse at 50% 91%, #0751ba 0 15px, transparent 16px),
+            radial-gradient(circle at 50% 39%, #ffda1a 0 21px, transparent 22px);
+        }
+        .nuri-head .companion-avatar i,
+        .nuri-head .companion-avatar b { top: 14px; width: 4px; height: 5px; }
+        .nuri-head .companion-avatar i { left: 10px; }
+        .nuri-head .companion-avatar b { right: 10px; }
+        .nuri-head .companion-avatar em { left: 13px; top: 22px; width: 6px; }
+        .nuri-name b { font-size: 12px; }
+        .nuri-name small { font-size: 7px; letter-spacing: .04em; }
+        .nuri-message {
+          min-height: 38px;
+          max-height: 8vh;
+          margin: 6px 0;
+          font-size: 9px;
+          line-height: 1.4;
+        }
+        .nuri-question { gap: 5px; padding-top: 6px; }
+        .nuri-question input { padding: 7px; font-size: 9px; }
+        .nuri-question button { width: 31px; font-size: 15px; }
+        .nuri-status { display: none; }
+        .onboard-top .step-count { display: none; }
+        .mission-open .onboard-heading,
+        #screen-preferences .onboard-heading {
+          width: calc(100% - 190px);
+          max-width: none;
+          margin: 50px 0 18px;
+          text-align: left;
+        }
+        .mission-open .mission-grid,
+        .mission-open .onboard-footer,
+        #screen-preferences .preferences-grid,
+        #screen-preferences .onboard-footer {
+          width: 100%;
+        }
+        .mission-open .onboard-footer,
+        #screen-preferences .onboard-footer {
+          order: -1;
+          width: calc(100% - 190px);
+          flex-direction: column;
+          flex-wrap: nowrap;
+          align-items: flex-start;
+          margin: 18px 190px 8px 0;
+        }
+        .mission-open .onboard-heading,
+        #screen-preferences .onboard-heading { margin-top: 20px; }
+        #screen-journey .store-main { padding-top: 225px; }
+        #screen-journey .store-top { align-items: flex-start; }
+        #screen-complete { padding-top: 200px; }
+        #screen-complete .complete-actions {
+          position: absolute;
+          top: 80px;
+          left: 12px;
+          width: calc(100% - 205px);
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 5px;
+        }
+        .how-screen.active { padding-top: 205px; }
+        .how-screen .section-intro { width: calc(100% - 190px); }
+        .how-screen .section-intro h2 { font-size: 34px; }
+        .how-screen .section-intro > p { font-size: 11px; }
+        .how-screen .how-steps { margin-top: 28px; }
+        .walking-store .walk-hint {
+          top: 25%;
+          right: 16px;
+          max-width: calc(100vw - 32px);
+        }
+        .walking-store .walk-hint h2 {
+          max-width: calc(100vw - 205px);
+          font-size: 32px;
+        }
+        .walking-store .walk-hint p { max-width: calc(100vw - 205px); }
+        .walking-store .walk-controls { bottom: 112px; }
+        .walking-store .walk-continue {
+          left: 10px;
+          top: 72px;
+          bottom: auto;
+          min-height: 40px;
+          padding-inline: 9px;
+          gap: 4px;
+          font-size: 8px;
+        }
+        .live-screen { position: relative; }
+        .live-actions {
+          position: absolute;
+          z-index: 4;
+          top: 75px;
+          left: 12px;
+          width: calc(100% - 205px);
+          margin: 0;
+          flex-direction: column;
+          gap: 5px;
+        }
+        .live-actions .button { width: 100%; min-width: 0; }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="concept-note">
+      INDEPENDENT STUDENT CONCEPT · NOT AN OFFICIAL IKEA SERVICE
+    </div>
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#home" aria-label="IKEA Flow home"
+        ><span class="brand-mark">FLOW</span
+        ><span class="brand-caption">A BETTER WAY THROUGH</span></a
+      >
+      <nav aria-label="Main navigation">
+        <button data-screen="how">How it works</button
+        ><button data-screen="journey">Explore the store</button>
+      </nav>
+      <button
+        class="button button-blue button-small"
+        data-action="enter"
+        onclick="
+          document.getElementById('walkthrough').classList.add('active');
+          document.body.classList.add('walking-store');
+        "
+      >
+        Start your journey <span>↗</span>
+      </button>
+    </header>
+
+    <main>
+      <section
+        class="screen hero active"
+        id="screen-home"
+        aria-labelledby="hero-title"
+      >
+        <canvas id="store-canvas" aria-hidden="true"></canvas>
+        <div class="hero-vignette"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot"></span> A MORE HUMAN WAY TO SHOP
+          </div>
+          <h1 id="hero-title">
+            YOUR IKEA<br /><em>JOURNEY</em><br />STARTS HERE.
+          </h1>
+          <p>Explore smarter. Move easier. Make every visit count.</p>
+          <div class="hero-actions">
+            <button
+              class="button button-yellow"
+              data-action="enter"
+              onclick="
+                document.getElementById('walkthrough').classList.add('active');
+                document.body.classList.add('walking-store');
+              "
+            >
+              Enter the store <span>→</span></button
+            ><button class="text-button light" data-screen="how">
+              How it works <span>↗</span>
+            </button>
+          </div>
+          <div class="hero-foot">
+            <span>01 / A STORE VISIT, REIMAGINED</span
+            ><span>SCROLL TO DISCOVER ↓</span>
+          </div>
+        </div>
+        <div class="hero-side-note">
+          A STUDENT UX CONCEPT<br />BUILT AROUND YOUR DAY
+        </div>
+      </section>
+
+      <section
+        class="screen how-screen"
+        id="screen-how"
+        aria-labelledby="how-title"
+      >
+        <div class="section-intro">
+          <div class="eyebrow blue-eyebrow">
+            LESS BACKTRACKING. MORE FEELING AT HOME.
+          </div>
+          <h2 id="how-title">
+            A big store.<br /><span>A clearer way through.</span>
+          </h2>
+          <p>
+            Tell FLOW what you came for. It builds a flexible route through the
+            store—so you can spend your energy choosing, not figuring out where
+            to go next.
+          </p>
+          <button
+            class="button button-blue"
+            data-action="enter"
+            onclick="
+              document.getElementById('walkthrough').classList.add('active');
+              document.body.classList.add('walking-store');
+            "
+          >
+            Plan a visit <span>→</span>
+          </button>
+        </div>
+        <div class="how-steps">
+          <article>
+            <span>01</span>
+            <div class="step-icon">⌕</div>
+            <h3>Start with your list</h3>
+            <p>Choose a shopping mission and the departments you need.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <div class="step-icon">↗</div>
+            <h3>Find your way</h3>
+            <p>See a simple store map and a route shaped around your visit.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <div class="step-icon">✓</div>
+            <h3>Change the plan</h3>
+            <p>Pause, skip a stop or head to checkout whenever you need.</p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="screen onboarding"
+        id="screen-mission"
+        aria-labelledby="mission-title"
+      >
+        <div class="onboard-top">
+          <button class="back-button" data-action="back-home">← Back</button>
+          <div class="step-count">YOUR VISIT <b>01</b> / 02</div>
+        </div>
+        <div class="onboard-heading">
+          <div class="eyebrow blue-eyebrow">LET'S MAKE THIS VISIT YOURS</div>
+          <h2 id="mission-title">What brings you to IKEA today?</h2>
+          <p>Pick the closest match. Your route can change at any time.</p>
+        </div>
+        <div class="mission-grid" id="mission-grid">
+          <button class="mission-card selected" data-mission="quick">
+            <span class="mission-num">01</span
+            ><span class="room-art art-living"
+              ><i class="lamp"></i><i class="sofa"></i
+              ><i class="plant"></i></span
+            ><span class="mission-copy"
+              ><b>Quick visit</b
+              ><small
+                >I know what I need. Help me get there faster.</small
+              ></span
+            ><span class="check">✓</span>
+          </button>
+          <button class="mission-card" data-mission="room">
+            <span class="mission-num">02</span
+            ><span class="room-art art-bedroom"
+              ><i class="bed"></i><i class="frame"></i
+              ><i class="plant"></i></span
+            ><span class="mission-copy"
+              ><b>Furnish a room</b
+              ><small
+                >I'm setting up a bedroom, living room or more.</small
+              ></span
+            ><span class="check">✓</span>
+          </button>
+          <button class="mission-card" data-mission="explore">
+            <span class="mission-num">03</span
+            ><span class="room-art art-dining"
+              ><i class="table"></i><i class="chair"></i
+              ><i class="vase"></i></span
+            ><span class="mission-copy"
+              ><b>Explore the store</b
+              ><small>I want to browse and discover new things.</small></span
+            ><span class="check">✓</span>
+          </button>
+          <button class="mission-card" data-mission="multiple">
+            <span class="mission-num">04</span
+            ><span class="room-art art-kitchen"
+              ><i class="counter"></i><i class="cabinet"></i
+              ><i class="plant"></i></span
+            ><span class="mission-copy"
+              ><b>Multiple purchases</b
+              ><small
+                >I have a few things to find across departments.</small
+              ></span
+            ><span class="check">✓</span>
+          </button>
+        </div>
+        <div class="onboard-footer">
+          <label class="duration-label"
+            >HOW LONG DO YOU HAVE?<select id="duration">
+              <option value="30">About 30 minutes</option>
+              <option value="60" selected>About 1 hour</option>
+              <option value="120">About 2 hours</option>
+              <option value="flex">I'm flexible</option>
+            </select></label
+          ><button class="button button-blue" data-action="to-preferences">
+            Continue <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="screen onboarding preferences"
+        id="screen-preferences"
+        aria-labelledby="preferences-title"
+      >
+        <div class="onboard-top">
+          <button class="back-button" data-action="back-mission">← Back</button>
+          <div class="step-count">YOUR VISIT <b>02</b> / 02</div>
+        </div>
+        <div class="onboard-heading">
+          <div class="eyebrow blue-eyebrow">A ROUTE THAT FITS YOU</div>
+          <h2 id="preferences-title">How would you like to explore?</h2>
+          <p>
+            These are preferences, not rules. You can change direction any time.
+          </p>
+        </div>
+        <div class="preferences-grid">
+          <fieldset class="pref-group">
+            <legend><span>01</span> Shopping pace</legend>
+            <label
+              ><input type="radio" name="pace" value="fast" /><span
+                >Fast & direct</span
+              ></label
+            ><label
+              ><input type="radio" name="pace" value="balanced" checked /><span
+                >Balanced</span
+              ></label
+            ><label
+              ><input type="radio" name="pace" value="relaxed" /><span
+                >Relaxed exploring</span
+              ></label
+            >
+          </fieldset>
+          <fieldset class="pref-group">
+            <legend><span>02</span> Walking preference</legend>
+            <label
+              ><input type="radio" name="walking" value="minimise" /><span
+                >Minimise walking</span
+              ></label
+            ><label
+              ><input
+                type="radio"
+                name="walking"
+                value="standard"
+                checked
+              /><span>Standard route</span></label
+            ><label
+              ><input type="radio" name="walking" value="none" /><span
+                >No preference</span
+              ></label
+            >
+          </fieldset>
+          <fieldset class="pref-group">
+            <legend><span>03</span> Accessibility</legend>
+            <label
+              ><input type="radio" name="access" value="stepfree" /><span
+                >Step-free routes</span
+              ></label
+            ><label
+              ><input type="radio" name="access" value="avoidstairs" /><span
+                >Avoid stairs where possible</span
+              ></label
+            ><label
+              ><input
+                type="radio"
+                name="access"
+                value="standard"
+                checked
+              /><span>Standard navigation</span></label
+            >
+          </fieldset>
+          <fieldset class="pref-group">
+            <legend><span>04</span> Visit style</legend>
+            <label
+              ><input type="radio" name="style" value="essential" /><span
+                >Show me the essentials</span
+              ></label
+            ><label
+              ><input type="radio" name="style" value="explore" /><span
+                >Let me explore more</span
+              ></label
+            ><label
+              ><input type="radio" name="style" value="mission" checked /><span
+                >Focus on my shopping mission</span
+              ></label
+            >
+          </fieldset>
+        </div>
+        <div class="onboard-footer">
+          <span class="privacy-note"
+            >Your route is a simulated prototype, not live store
+            positioning.</span
+          ><button class="button button-blue" data-action="build-route">
+            Build my journey <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="screen store-screen"
+        id="screen-journey"
+        aria-labelledby="store-title"
+      >
+        <aside class="side-nav">
+          <a class="brand" href="#home" data-action="home"
+            ><span class="brand-mark">FLOW</span
+            ><span class="brand-caption">YOUR STORE VISIT</span></a
+          ><button class="side-link active" data-tab="journey">
+            <span>⌁</span> My journey</button
+          ><button class="side-link" data-tab="map">
+            <span>⌖</span> Store map</button
+          ><button class="side-link" data-tab="departments">
+            <span>▦</span> Departments
+          </button>
+          <div class="side-progress">
+            <div class="side-progress-top">
+              YOUR PROGRESS <b id="side-progress-count">0 / 0</b>
+            </div>
+            <div class="progress-track">
+              <span id="side-progress-bar"></span>
+            </div>
+          </div>
+          <button class="side-link" data-action="help">
+            <span>?</span> Help & tips
+          </button>
+          <div class="prototype-label">
+            SIMULATED STORE ROUTE<br />NOT LIVE GPS
+          </div>
+        </aside>
+        <div class="store-main">
+          <div class="store-top">
+            <div>
+              <div class="eyebrow blue-eyebrow">YOUR PERSONAL STORE MAP</div>
+              <h2 id="store-title">A smoother way around.</h2>
+            </div>
+            <button class="button button-outline" data-action="adjust">
+              Adjust journey <span>↗</span>
+            </button>
+          </div>
+          <div class="map-layout">
+            <div class="map-wrap">
+              <div class="map-toolbar">
+                <span><i class="live-dot"></i> SAMPLE FLOOR PLAN</span>
+                <div>
+                  <button id="zoom-out" aria-label="Zoom out">−</button
+                  ><button id="zoom-in" aria-label="Zoom in">+</button>
+                </div>
+              </div>
+              <div class="map-viewport">
+                <svg
+                  id="store-map"
+                  viewBox="0 0 900 640"
+                  role="img"
+                  aria-label="Interactive illustrated store floor plan"
+                ></svg>
+                <div class="map-legend">
+                  <span><i class="legend-route"></i> Your route</span
+                  ><span><i class="legend-current"></i> Next stop</span
+                  ><span><i class="legend-done"></i> Completed</span>
+                </div>
+              </div>
+            </div>
+            <aside class="journey-card">
+              <div class="journey-card-head">
+                <span class="eyebrow">YOUR JOURNEY</span
+                ><button
+                  class="more-button"
+                  data-action="adjust"
+                  aria-label="Adjust journey"
+                >
+                  •••
+                </button>
+              </div>
+              <div class="journey-stats">
+                <div><small>EST. VISIT</small><b id="estimated-time">—</b></div>
+                <div><small>STOPS</small><b id="stop-count">—</b></div>
+              </div>
+              <div class="next-destination">
+                <div class="destination-icon" id="destination-icon">⌂</div>
+                <div>
+                  <small>NEXT DESTINATION</small><b id="next-destination">—</b
+                  ><span id="current-location">Starting at store entrance</span>
+                </div>
+              </div>
+              <div class="stop-list" id="stop-list"></div>
+              <div class="journey-card-actions">
+                <button
+                  class="button button-blue full-button"
+                  data-action="start-live"
+                >
+                  Start my journey <span>→</span></button
+                ><button class="text-button" data-action="view-live">
+                  Open live guide
+                </button>
+              </div>
+              <p class="route-disclaimer">
+                Route is an illustrative sample. Store layouts vary.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="screen live-screen"
+        id="screen-live"
+        aria-labelledby="live-title"
+      >
+        <div class="live-top">
+          <button class="back-button" data-action="view-map">← Full map</button>
+          <div class="live-progress-label">
+            <span id="live-progress-label">STOP 1 OF 4</span>
+            <div class="progress-track">
+              <span id="live-progress-bar"></span>
+            </div>
+          </div>
+          <button class="button button-outline" data-action="pause">
+            Pause journey <span>Ⅱ</span>
+          </button>
+        </div>
+        <div class="live-room" id="live-room">
+          <div class="room-sun"></div>
+          <div class="room-window"><i></i><i></i><i></i></div>
+          <div class="room-wall-art"></div>
+          <div class="room-plant"><i></i><i></i><i></i></div>
+          <div class="room-floor"></div>
+          <div class="room-sofa"><i></i><b></b><em></em></div>
+          <div class="room-side-table"></div>
+          <div class="room-lamp"><i></i><b></b></div>
+          <div class="room-rug"></div>
+          <div class="room-caption">
+            <span id="live-zone-number">ZONE 01</span>
+            <h1 id="live-title">Living room</h1>
+            <p id="live-zone-copy">
+              Take a breath. Your next stop is just ahead.
+            </p>
+          </div>
+          <div class="live-you-are">YOU ARE HERE <span>●</span></div>
+          <div class="next-stop-float">
+            <small>NEXT STOP</small><b id="live-next">Bedroom</b
+            ><span id="live-walk">EST. WALK · 3 MIN</span>
+          </div>
+        </div>
+        <div class="live-bottom">
+          <div>
+            <span class="eyebrow blue-eyebrow">YOUR JOURNEY, AT YOUR PACE</span>
+            <h2 id="live-prompt">Ready when you are.</h2>
+          </div>
+          <div class="live-actions">
+            <button class="button button-outline" data-action="complete-stop">
+              Mark as completed <span>✓</span></button
+            ><button class="button button-blue" data-action="next-stop">
+              Next stop <span>→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="screen completion-screen"
+        id="screen-complete"
+        aria-labelledby="complete-title"
+      >
+        <div class="complete-spark">✳</div>
+        <div class="eyebrow blue-eyebrow">THAT'S A VISIT WELL SPENT</div>
+        <h1 id="complete-title">You made it!</h1>
+        <p>Your IKEA journey is complete.</p>
+        <div class="complete-stats">
+          <div><small>ZONES VISITED</small><b id="complete-zones">0</b></div>
+          <div><small>STOPS COMPLETED</small><b id="complete-stops">0</b></div>
+          <div><small>EST. JOURNEY</small><b id="complete-time">—</b></div>
+        </div>
+        <div class="complete-route" id="complete-route"></div>
+        <div class="complete-actions">
+          <button class="button button-blue" data-action="restart">
+            Explore another journey <span>↗</span></button
+          ><button class="text-button" data-action="home">Back to home</button>
+        </div>
+      </section>
+    </main>
+
+    <section
+      class="walkthrough"
+      id="walkthrough"
+      aria-label="Walkable IKEA FLOW showroom"
+    >
+      <canvas id="walk-canvas"></canvas>
+      <div class="walk-shade"></div>
+      <header class="walk-head">
+        <a class="brand"
+          ><span class="brand-mark">FLOW</span
+          ><span class="brand-caption">THE SHOWROOM · YOURS TO EXPLORE</span></a
+        ><button class="walk-exit" id="walk-exit">
+          × &nbsp; Exit showroom
+        </button>
+      </header>
+      <div class="walk-hint">
+        <span class="walk-eyebrow">WELCOME IN · LOOK AROUND</span>
+        <h2>Take a little<br />walk with Nuri.</h2>
+        <p>
+          Move with <b>W A S D</b> or the arrow keys.<br />Look around with your
+          mouse or touch.
+        </p>
+        <div class="key-row">
+          <i>W</i>
+          <div><i>A</i><i>S</i><i>D</i></div>
+        </div>
+      </div>
+      <div class="walk-scene-label">
+        <span class="live-dot"></span> SAMPLE SHOWROOM · INTERACTIVE 3D
+      </div>
+      <div class="walk-controls">
+        <button data-move="forward">↑</button>
+        <div>
+          <button data-move="left">←</button><button data-move="back">↓</button
+          ><button data-move="right">→</button>
+        </div>
+      </div>
+      <button class="walk-continue button button-yellow" id="walk-continue">
+        Let's plan my visit <span>→</span>
+      </button>
+      <div class="walk-guide">
+        <span class="guide-face">☺</span
+        ><span
+          ><b>Hi, I'm Nori!</b
+          ><small>I'll be right here as we explore.</small></span
+        >
+      </div>
+    </section>
+    <aside
+      class="nuri-assistant"
+      id="nuri-assistant"
+      aria-label="Ask Nuri for help"
+    >
+      <div class="nuri-head">
+        <span class="companion-avatar" aria-hidden="true"
+          ><i></i><b></b><em></em
+        ></span>
+        <span class="nuri-name"
+          ><b>Nuri</b><small>Your IKEA FLOW guide</small></span
+        >
+      </div>
+      <p class="nuri-message" id="nuri-message" aria-live="polite">
+        Hi, I’m Nuri. Tell me what you’re trying to do, or ask me where to go
+        next.
+      </p>
+      <form class="nuri-question" id="nuri-question-form">
+        <input
+          id="nuri-question"
+          type="text"
+          maxlength="240"
+          autocomplete="off"
+          aria-label="Ask Nuri a question"
+          placeholder="Ask me anything…"
+        />
+        <button type="submit" aria-label="Send your question">↑</button>
+      </form>
+      <p class="nuri-status" id="nuri-status">
+        I’ll keep you oriented as you explore.
+      </p>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="adjust-dialog" id="adjust-dialog">
+      <button
+        class="dialog-close"
+        data-action="close-dialog"
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <div class="eyebrow blue-eyebrow">A QUICK CHANGE OF PLAN</div>
+      <h2>What would make this visit easier?</h2>
+      <div class="adjust-options">
+        <button data-adjust="tired">
+          <span>☕</span><b>I'm getting tired</b
+          ><small>Shorten the route and find a place to pause.</small></button
+        ><button data-adjust="skip">
+          <span>↷</span><b>Skip this department</b
+          ><small>Move on to the next stop.</small></button
+        ><button data-adjust="explore">
+          <span>✳</span><b>Explore another area</b
+          ><small>Add a nearby department to this visit.</small></button
+        ><button data-adjust="checkout">
+          <span>✓</span><b>Take me to checkout</b
+          ><small>Finish the visit at your own pace.</small></button
+        ><button data-adjust="accessible">
+          <span>⌁</span><b>I need an accessible route</b
+          ><small>Prioritise a step-free sample route.</small>
+        </button>
+      </div>
+    </dialog>
+    <dialog class="pause-dialog" id="pause-dialog">
+      <div class="pause-glyph">Ⅱ</div>
+      <div class="eyebrow blue-eyebrow">YOUR JOURNEY IS PAUSED</div>
+      <h2>Take all the time you need.</h2>
+      <p>Your progress is saved on this device.</p>
+      <div class="dialog-actions">
+        <button class="button button-blue" data-action="resume">
+          Resume journey <span>→</span></button
+        ><button class="text-button" data-action="view-map">
+          View full map
+        </button>
+      </div>
+    </dialog>
+    <dialog class="help-dialog" id="help-dialog">
+      <button
+        class="dialog-close"
+        data-action="close-dialog"
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <div class="eyebrow blue-eyebrow">A LITTLE HELP ALONG THE WAY</div>
+      <h2>Make the store work for you.</h2>
+      <p>
+        FLOW is a student concept that demonstrates a flexible shopping route.
+        Its floor plan, estimated walks and locations are sample data—not live
+        store information or indoor positioning.
+      </p>
+      <ul>
+        <li>Choose a department on the map to read about it.</li>
+        <li>Use “Adjust journey” whenever your plans change.</li>
+        <li>Your choices are saved locally in this browser.</li>
+      </ul>
+      <button class="button button-blue" data-action="close-dialog">
+        Got it
+      </button>
+    </dialog>
+    <script type="module">
+      import * as THREE from "three";
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [
+        ...root.querySelectorAll(selector),
+      ];
+      const zoneData = [
+        {
+          id: "living",
+          name: "Living room",
+          icon: "⌂",
+          sub: "Sofas · storage · textiles",
+          time: 3,
+          xy: [142, 160],
+          wh: [176, 120],
+          zone: "Showroom",
+          color: "#dfe8df",
+        },
+        {
+          id: "bedroom",
+          name: "Bedroom",
+          icon: "◒",
+          sub: "Beds · wardrobes · linen",
+          time: 3,
+          xy: [358, 117],
+          wh: [170, 119],
+          zone: "Showroom",
+          color: "#e8e0d5",
+        },
+        {
+          id: "kitchen",
+          name: "Kitchen",
+          icon: "▱",
+          sub: "Cabinets · cookware · dining",
+          time: 4,
+          xy: [575, 160],
+          wh: [176, 120],
+          zone: "Showroom",
+          color: "#dfe7e4",
+        },
+        {
+          id: "bathroom",
+          name: "Bathroom",
+          icon: "◉",
+          sub: "Bath · towels · storage",
+          time: 3,
+          xy: [142, 320],
+          wh: [176, 115],
+          zone: "Showroom",
+          color: "#dce7e8",
+        },
+        {
+          id: "dining",
+          name: "Dining",
+          icon: "⌑",
+          sub: "Tables · chairs · serveware",
+          time: 2,
+          xy: [358, 320],
+          wh: [170, 115],
+          zone: "Showroom",
+          color: "#e9e4d6",
+        },
+        {
+          id: "lighting",
+          name: "Lighting",
+          icon: "☼",
+          sub: "Lamps · bulbs · smart lighting",
+          time: 2,
+          xy: [575, 320],
+          wh: [176, 115],
+          zone: "Showroom",
+          color: "#eae6d7",
+        },
+        {
+          id: "organisation",
+          name: "Home organisation",
+          icon: "▤",
+          sub: "Boxes · shelves · solutions",
+          time: 3,
+          xy: [142, 477],
+          wh: [176, 105],
+          zone: "Market hall",
+          color: "#e3e9e2",
+        },
+        {
+          id: "marketplace",
+          name: "Marketplace",
+          icon: "⌕",
+          sub: "Everyday essentials",
+          time: 4,
+          xy: [358, 477],
+          wh: [170, 105],
+          zone: "Market hall",
+          color: "#e6e6df",
+        },
+        {
+          id: "warehouse",
+          name: "Warehouse",
+          icon: "▥",
+          sub: "Flat-pack collection",
+          time: 5,
+          xy: [575, 477],
+          wh: [176, 105],
+          zone: "Self-serve",
+          color: "#e5e3dc",
+        },
+        {
+          id: "checkout",
+          name: "Checkout",
+          icon: "✓",
+          sub: "Finish your visit",
+          time: 1,
+          xy: [790, 324],
+          wh: [70, 258],
+          zone: "Exit",
+          color: "#fff0ae",
+        },
+      ];
+      const missionRoutes = {
+        quick: ["living", "bedroom", "kitchen", "checkout"],
+        room: ["living", "bedroom", "lighting", "marketplace", "checkout"],
+        explore: [
+          "living",
+          "dining",
+          "lighting",
+          "organisation",
+          "marketplace",
+          "checkout",
+        ],
+        multiple: [
+          "kitchen",
+          "bathroom",
+          "warehouse",
+          "marketplace",
+          "checkout",
+        ],
+      };
+      const zoneById = (id) => zoneData.find((z) => z.id === id);
+      const screenIds = [
+        "home",
+        "how",
+        "mission",
+        "preferences",
+        "journey",
+        "live",
+        "complete",
+      ];
+      const state = {
+        mission: "quick",
+        duration: "60",
+        preferences: {
+          pace: "balanced",
+          walking: "standard",
+          access: "standard",
+          style: "mission",
+        },
+        route: [],
+        index: 0,
+        completed: [],
+        paused: false,
+        zoom: 1,
+        activeTab: "journey",
+        zonePeek: null,
+      };
+      let toastTimer = 0;
+
+      function save() {
+        try {
+          localStorage.setItem(
+            "ikea-flow-state",
+            JSON.stringify({
+              mission: state.mission,
+              duration: state.duration,
+              preferences: state.preferences,
+              route: state.route,
+              index: state.index,
+              completed: state.completed,
+              activeTab: state.activeTab,
+            }),
+          );
+        } catch {}
+      }
+      function restore() {
+        try {
+          const saved = JSON.parse(
+            localStorage.getItem("ikea-flow-state") || "null",
+          );
+          if (!saved) return;
+          Object.assign(state, saved);
+          state.paused = false;
+        } catch {}
+      }
+      function showScreen(name) {
+        for (const id of screenIds)
+          $("#screen-" + id)?.classList.toggle("active", id === name);
+        $("#topbar").classList.toggle("solid", !["home"].includes(name));
+        document.body.classList.toggle("mission-open", name === "mission");
+        window.scrollTo({
+          top: 0,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        });
+        if (name === "journey") renderMap();
+        if (name === "live") renderLive();
+        updateNuriGuide("page");
+        save();
+      }
+      const nuriGuidance = {
+        home: [
+          "Welcome! Start a visit when you’re ready, or choose ‘How it works’ to see how FLOW plans a flexible store route.",
+          "You can explore the sample showroom first, or start planning your visit from the button at the top left.",
+        ],
+        how: [
+          "FLOW turns your shopping list into a simple route. Choose ‘Plan a visit’ when you’re ready to begin.",
+          "Your route can be changed at any time. I can help you choose a mission or explain the map.",
+        ],
+        mission: [
+          "Choose the option that best matches today: a quick visit, furnishing a room, browsing, or several purchases. Then continue to your preferences.",
+          "Your mission shapes the suggested stops; you can still adjust the route later.",
+        ],
+        preferences: [
+          "Choose your pace, walking preference, accessibility needs and visit style. Then build your journey.",
+          "These preferences shape a sample route. The prototype does not track your live position inside a store.",
+        ],
+        journey: [
+          "You’re looking at your route. Select a stop on the map for more detail, or start the live guide to continue.",
+          "Need to change plans? Use ‘Adjust journey’ on the left side of your route card.",
+        ],
+        live: [
+          "You’re in the live guide. Your next stop is shown on the left; use ‘Next stop’ when you’re ready to move on.",
+          "You can pause or return to the full map at any time. This is a simulated route, not live indoor navigation.",
+        ],
+        complete: [
+          "You’ve reached the end of this sample journey. Explore another route or head back home using the actions on the left.",
+        ],
+      };
+      let nuriGuideIndex = 0;
+      let nuriGuideTimer = 0;
+      let nuriQuestionTimer = 0;
+      function currentNuriPage() {
+        if (document.body.classList.contains("walking-store"))
+          return "walkthrough";
+        return (
+          screenIds.find((name) =>
+            $("#screen-" + name)?.classList.contains("active"),
+          ) || "home"
+        );
+      }
+      function nuriCurrentStop() {
+        const id = state.route[state.index];
+        return zoneById(id)?.name || "your first stop";
+      }
+      function updateNuriGuide(mode = "page") {
+        const page = currentNuriPage();
+        const message = $("#nuri-message");
+        if (!message) return;
+        if (mode === "answer") {
+          $("#nuri-status").textContent =
+            "Ask another question whenever you like.";
+          return;
+        }
+        let options = nuriGuidance[page];
+        if (page === "walkthrough")
+          options = [
+            "We’re in the sample showroom. Use W A S D or the arrow buttons on the left to walk around; ask me anything while you explore.",
+            "Look around with your mouse or touch. When you’re ready to plan a real visit, use ‘Let’s plan my visit’ on the left.",
+          ];
+        if (page === "live")
+          options = [
+            `Your next stop is ${nuriCurrentStop()}. Use ‘Next stop’ when you’re ready to continue.`,
+            "This guide is a prototype, so it shows a sample route instead of your live position. You can pause or return to the map whenever you like.",
+          ];
+        if (!options?.length) return;
+        if (mode === "page") nuriGuideIndex = 0;
+        message.textContent = options[nuriGuideIndex % options.length];
+        nuriGuideIndex++;
+        $("#nuri-status").textContent =
+          mode === "answer"
+            ? "Ask another question whenever you like."
+            : "Nuri is following this page with you.";
+      }
+      updateNuriGuide("page");
+      function answerNuri(question) {
+        const q = question.toLowerCase();
+        const page = currentNuriPage();
+        if (/next|where|map|route|go to|destination|stop/.test(q)) {
+          return page === "live"
+            ? `Your next stop is ${nuriCurrentStop()}. The route is a sample, so use the map or the Next stop button to move through it.`
+            : "Open ‘Explore the store’ to see your route and next destination. If you haven’t made a route yet, start a visit and choose your mission first.";
+        }
+        if (/back|previous|home|go back/.test(q))
+          return "Use the Back button at the top left of this step, or choose Back to home on the completion page.";
+        if (/time|long|minutes|hour|duration/.test(q))
+          return "Choose how much time you have on the mission page. FLOW uses that preference to shape an estimated sample route.";
+        if (/change|edit|adjust|skip|tired|休/.test(q))
+          return "On your route page, choose ‘Adjust journey’ on the left side of the route card. You can revise the visit if your plans change.";
+        if (/access|wheel|step|stairs|accessib/.test(q))
+          return "Choose the accessibility option that fits you on the preferences page. This prototype can mark a step-free preference, but it does not provide verified live store accessibility data.";
+        if (/mission|choose|start|begin|plan/.test(q))
+          return "Start with ‘Start your journey’ at the top left. Pick a mission, set your preferences, and FLOW will build a sample route.";
+        if (/product|item|find|buy|shopping list|department/.test(q))
+          return "Choose the mission that fits your shopping, then use the store map to explore the departments on your route. This concept uses sample store information.";
+        if (/help|what can you|do you do|who are you/.test(q))
+          return "I can guide you through each page, explain how to build or adjust a route, point out the next stop, and explain what this prototype can do. What are you trying to find?";
+        return `I’m here to help with this ${page === "walkthrough" ? "showroom" : "visit"}. You can ask me about the next step, your route, timing, preferences, or changing your plan. What would you like to know?`;
+      }
+      $("#nuri-question-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = $("#nuri-question");
+        const question = input.value.trim();
+        if (!question) return;
+        clearInterval(nuriGuideTimer);
+        clearTimeout(nuriQuestionTimer);
+        $("#nuri-message").textContent = "Let me think that through…";
+        $("#nuri-status").textContent = "Nuri is replying";
+        input.value = "";
+        nuriQuestionTimer = setTimeout(() => {
+          $("#nuri-message").textContent = answerNuri(question);
+          updateNuriGuide("answer");
+          nuriGuideTimer = setInterval(() => updateNuriGuide("cycle"), 9500);
+        }, 420);
+      });
+      nuriGuideTimer = setInterval(() => updateNuriGuide("cycle"), 9500);
+      function toast(message) {
+        const node = $("#toast");
+        node.textContent = message;
+        node.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => node.classList.remove("show"), 3100);
+      }
+      function formatTime(minutes) {
+        if (minutes === "flex") return "Flexible";
+        const n = Number(minutes);
+        return n < 60
+          ? `${n} min`
+          : `${Math.floor(n / 60)} hr${n % 60 ? ` ${n % 60} min` : ""}`;
+      }
+      function routeTime() {
+        const ids = state.route.slice(state.index);
+        let total = ids.reduce((sum, id) => sum + (zoneById(id)?.time || 2), 0);
+        if (state.preferences.pace === "relaxed")
+          total = Math.ceil(total * 1.35);
+        if (state.preferences.pace === "fast") total = Math.ceil(total * 0.8);
+        return total;
+      }
+      function enterStore() {
+        animateEntrance(() => startWalk());
+      }
+      function buildRoute() {
+        let route = [...(missionRoutes[state.mission] || missionRoutes.quick)];
+        if (state.preferences.style === "essential")
+          route = route.filter(
+            (id, i) => i === 0 || id === "checkout" || i % 2 === 0,
+          );
+        if (state.preferences.walking === "minimise" && route.length > 3)
+          route = [
+            route[0],
+            ...route
+              .slice(1)
+              .filter((id, i) => i % 2 === 1 || id === "checkout"),
+          ];
+        if (
+          state.preferences.access === "stepfree" ||
+          state.preferences.access === "avoidstairs"
+        )
+          state.preferences.access = "stepfree";
+        if (!route.includes("checkout")) route.push("checkout");
+        state.route = route;
+        state.index = 0;
+        state.completed = [];
+        state.zonePeek = null;
+        save();
+        renderMap();
+        showScreen("journey");
+      }
+      function renderMap() {
+        const svg = $("#store-map");
+        if (!svg) return;
+        const route = state.route.length
+          ? state.route
+          : missionRoutes[state.mission];
+        const centers = route.map((id) => {
+          const z = zoneById(id);
+          return [z.xy[0] + z.wh[0] / 2, z.xy[1] + z.wh[1] / 2];
+        });
+        let routePath = centers
+          .map(([x, y], i) => `${i ? "L" : "M"} ${x} ${y}`)
+          .join(" ");
+        svg.innerHTML = `<defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#edf0ec" stroke-width="1"/></pattern><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs><rect x="18" y="20" width="864" height="606" rx="10" fill="url(#grid)"/><path class="map-floor" d="M32 37h836v568H32z"/><path class="map-aisle" d="M65 285H840M326 74v475M548 74v475"/><rect class="map-warehouse" x="785" y="65" width="74" height="223" rx="5"/><text class="map-label" x="822" y="87" text-anchor="middle">STORE EXIT</text><rect class="map-entrance" x="787" y="533" width="71" height="52" rx="4"/><text class="map-entrance-label" x="822" y="563" text-anchor="middle">ENTRANCE</text><text class="map-label" x="40" y="61">SHOWROOM · UPPER FLOOR</text><text class="map-label" x="40" y="462">MARKET HALL · GROUND FLOOR</text><text class="map-label" x="790" y="313" text-anchor="middle">EXIT</text>${routePath ? `<path class="map-route route-anim" pathLength="1" d="${routePath}"/>` : ""}${zoneData
+          .map((z) => {
+            const completed = state.completed.includes(z.id),
+              current = route[state.index] === z.id;
+            const [x, y] = z.xy,
+              [w, h] = z.wh;
+            return `<g class="map-zone ${current ? "current" : ""} ${completed ? "done" : ""}" data-zone="${z.id}" tabindex="0" role="button" aria-label="${z.name}, ${z.sub}"><rect class="zone-shape" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text class="zone-icon" x="${x + w / 2}" y="${y + 35}">${z.icon}</text><text class="zone-label" x="${x + w / 2}" y="${y + 61}">${z.name}</text><text class="zone-sub" x="${x + w / 2}" y="${y + 80}">${z.sub}</text>${completed ? `<circle cx="${x + w - 12}" cy="${y + 12}" r="8" fill="#6ba48a"/><text x="${x + w - 12}" y="${y + 15}" text-anchor="middle" fill="#fff" font-size="9">✓</text>` : ""}</g>`;
+          })
+          .join("")}`;
+        const routeIds = state.route.length ? state.route : route;
+        const next = zoneById(routeIds[state.index]);
+        $("#stop-count").textContent = routeIds.length;
+        $("#estimated-time").textContent = formatTime(routeTime());
+        $("#next-destination").textContent = next?.name || "Visit complete";
+        $("#destination-icon").textContent = next?.icon || "✓";
+        $("#current-location").textContent =
+          state.index === 0
+            ? "Starting at store entrance"
+            : `Near ${zoneById(routeIds[state.index - 1])?.name || "your last stop"}`;
+        $("#stop-list").innerHTML = routeIds
+          .map((id, i) => {
+            const z = zoneById(id),
+              done = state.completed.includes(id),
+              current = i === state.index;
+            return `<div class="stop-row ${done ? "done" : ""} ${current ? "current" : ""}"><span class="stop-dot">${done ? "✓" : i + 1}</span><div><b>${z.name}</b><small>${z.zone}</small></div><span class="eta">${done ? "DONE" : `${z.time} min`}</span></div>`;
+          })
+          .join("");
+        const pct = routeIds.length
+          ? Math.round((state.completed.length / routeIds.length) * 100)
+          : 0;
+        $("#side-progress-count").textContent =
+          `${state.completed.length} / ${routeIds.length}`;
+        $("#side-progress-bar").style.width = pct + "%";
+        svg.querySelectorAll(".map-zone").forEach((g) => {
+          g.addEventListener("click", () => selectZone(g.dataset.zone));
+          g.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectZone(g.dataset.zone);
+            }
+          });
+        });
+      }
+      function selectZone(id) {
+        const z = zoneById(id);
+        if (!z) return;
+        if (!state.route.length)
+          state.route = [
+            ...(missionRoutes[state.mission] || missionRoutes.quick),
+          ];
+        if (state.route.includes(id)) {
+          state.index = Math.max(state.index, state.route.indexOf(id));
+        } else {
+          const insertAt = Math.min(state.index + 1, state.route.length);
+          state.route.splice(insertAt, 0, id);
+        }
+        state.zonePeek = id;
+        renderMap();
+        toast(`${z.name} added to your route.`);
+        save();
+      }
+      function renderLive() {
+        if (!state.route.length) return;
+        const zone = zoneById(state.route[state.index] || state.route.at(-1));
+        if (!zone) return;
+        const next = zoneById(state.route[state.index + 1]);
+        $("#live-title").textContent = zone.name;
+        $("#live-zone-number").textContent =
+          `ZONE ${String(zoneData.indexOf(zone) + 1).padStart(2, "0")} · ${zone.zone.toUpperCase()}`;
+        $("#live-zone-copy").textContent =
+          zone.id === "checkout"
+            ? "You made it. Take your time as you wrap up."
+            : `Take a breath. ${zone.sub} are right around this room.`;
+        $("#live-next").textContent = next?.name || "Finish your visit";
+        $("#live-walk").textContent = next
+          ? `EST. WALK · ${next.time} MIN`
+          : "FINAL STOP";
+        $("#live-progress-label").textContent =
+          `STOP ${Math.min(state.index + 1, state.route.length)} OF ${state.route.length}`;
+        $("#live-progress-bar").style.width =
+          `${state.route.length ? (state.completed.length / state.route.length) * 100 : 0}%`;
+        $("#live-prompt").textContent = state.completed.includes(zone.id)
+          ? "Ready for the next stop?"
+          : "Explore this room at your own pace.";
+        const palettes = {
+          living: ["#e7e2d7", "#799185", "#ad9778"],
+          bedroom: ["#e5ded3", "#a58e84", "#b3a087"],
+          kitchen: ["#d9e1de", "#82938a", "#9e8e76"],
+          bathroom: ["#e2e9e8", "#91aaa6", "#b4a993"],
+          dining: ["#e8e4d8", "#a28665", "#b6a084"],
+          lighting: ["#e9e5d7", "#8c8977", "#b5a080"],
+          organisation: ["#e4e8df", "#84977d", "#a89475"],
+          marketplace: ["#e8e7df", "#899589", "#a38c6f"],
+          warehouse: ["#deded9", "#788478", "#a1937d"],
+          checkout: ["#e9e6d9", "#7d8d7c", "#ae9a7b"],
+        };
+        const [wall, sofa, floor] = palettes[zone.id] || palettes.living;
+        const room = $("#live-room");
+        room.style.background = `linear-gradient(180deg,${wall} 0%,${wall} 57%,${floor} 57.3%,${floor} 100%)`;
+        $(".room-sofa", room).style.backgroundColor = sofa;
+        $(".room-sofa", room).style.boxShadow =
+          `inset 0 -16px ${shade(sofa, -18)},0 18px 20px #34382f29`;
+      }
+      function shade(hex, amount) {
+        const n = parseInt(hex.slice(1), 16),
+          r = Math.max(0, Math.min(255, (n >> 16) + amount)),
+          g = Math.max(0, Math.min(255, ((n >> 8) & 255) + amount)),
+          b = Math.max(0, Math.min(255, (n & 255) + amount));
+        return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, "0")}`;
+      }
+      function markComplete() {
+        const id = state.route[state.index];
+        if (!id) return;
+        if (!state.completed.includes(id)) state.completed.push(id);
+        if (state.index >= state.route.length - 1) {
+          completeJourney();
+          return;
+        }
+        state.index++;
+        renderLive();
+        renderMap();
+        updateNuriGuide("page");
+        save();
+        toast(`${zoneById(id).name} complete · next stop ahead.`);
+      }
+      function completeJourney() {
+        const visited = new Set(state.completed).size;
+        $("#complete-zones").textContent = visited;
+        $("#complete-stops").textContent =
+          `${state.completed.length} / ${state.route.length}`;
+        $("#complete-time").textContent = formatTime(
+          Math.max(10, Math.round((Number(state.duration) || 60) * 0.7)),
+        );
+        $("#complete-route").innerHTML = state.route
+          .map((id) => `<span>✓ ${zoneById(id).name}</span>`)
+          .join("");
+        showScreen("complete");
+        confetti();
+      }
+      function adjustJourney(kind) {
+        const current = state.route[state.index],
+          later = state.route.slice(state.index + 1);
+        switch (kind) {
+          case "tired":
+            state.route = [
+              current,
+              ...later.filter(
+                (id, i) => id === "checkout" || i === later.length - 1,
+              ),
+            ];
+            if (!state.route.includes("checkout")) state.route.push("checkout");
+            break;
+          case "skip":
+            if (current !== "checkout" && !state.completed.includes(current)) {
+              state.completed.push(current);
+            }
+            state.index = Math.min(state.index + 1, state.route.length - 1);
+            break;
+          case "explore": {
+            const choices = zoneData
+              .map((z) => z.id)
+              .filter((id) => !state.route.includes(id) && id !== "checkout");
+            const extra = choices[0];
+            if (extra) state.route.splice(state.index + 1, 0, extra);
+            break;
+          }
+          case "checkout":
+            state.route = [...state.completed, "checkout"];
+            state.index = state.route.length - 1;
+            break;
+          case "accessible":
+            state.preferences.access = "stepfree";
+            toast("Your sample route now prioritises a step-free journey.");
+            break;
+        }
+        save();
+        $("#adjust-dialog").close();
+        renderMap();
+        if ($("#screen-live").classList.contains("active")) renderLive();
+        toast("YOUR JOURNEY HAS BEEN UPDATED · Let’s make your visit easier.");
+      }
+      function confetti() {
+        const colors = ["#0051ba", "#ffda1a", "#72a88b", "#f08e5c"];
+        for (let i = 0; i < 48; i++) {
+          const bit = document.createElement("i");
+          bit.className = "confetti-bit";
+          bit.style.left = Math.random() * 100 + "%";
+          bit.style.background = colors[i % colors.length];
+          bit.style.setProperty("--delay", Math.random() * 0.8 + "s");
+          bit.style.setProperty("--drift", Math.random() * 150 - 75 + "px");
+          $("#screen-complete").append(bit);
+          setTimeout(() => bit.remove(), 2800);
+        }
+      }
+      function restart() {
+        localStorage.removeItem("ikea-flow-state");
+        state.mission = "quick";
+        state.duration = "60";
+        state.preferences = {
+          pace: "balanced",
+          walking: "standard",
+          access: "standard",
+          style: "mission",
+        };
+        state.route = [];
+        state.index = 0;
+        state.completed = [];
+        state.paused = false;
+        entranceTarget = 0;
+        if (doorLeft) doorLeft.rotation.y = 0;
+        if (doorRight) doorRight.rotation.y = 0;
+        if (camera) {
+          camera.position.set(18, 8, 27);
+          camera.lookAt(0, 4, 0);
+        }
+        $$(".mission-card").forEach((card, i) =>
+          card.classList.toggle("selected", i === 0),
+        );
+        $("#duration").value = "60";
+        showScreen("home");
+      }
+      function handleAction(action) {
+        switch (action) {
+          case "enter":
+            enterStore();
+            break;
+          case "back-home":
+            showScreen("home");
+            break;
+          case "back-mission":
+            showScreen("mission");
+            break;
+          case "to-preferences":
+            state.duration = $("#duration").value;
+            showScreen("preferences");
+            break;
+          case "build-route":
+            $$(".pref-group").forEach((group) => {
+              const selected = $("input:checked", group);
+              if (selected) state.preferences[selected.name] = selected.value;
+            });
+            buildRoute();
+            break;
+          case "start-live":
+            if (!state.route.length) buildRoute();
+            showScreen("live");
+            break;
+          case "view-live":
+            if (!state.route.length) buildRoute();
+            showScreen("live");
+            break;
+          case "view-map":
+            showScreen("journey");
+            break;
+          case "complete-stop":
+            markComplete();
+            break;
+          case "next-stop":
+            markComplete();
+            break;
+          case "pause":
+            $("#pause-dialog").showModal();
+            break;
+          case "resume":
+            $("#pause-dialog").close();
+            break;
+          case "adjust":
+            $("#adjust-dialog").showModal();
+            break;
+          case "help":
+            $("#help-dialog").showModal();
+            break;
+          case "close-dialog":
+            $$("dialog[open]").forEach((d) => d.close());
+            break;
+          case "home":
+            showScreen("home");
+            break;
+          case "restart":
+            restart();
+            break;
+        }
+      }
+      document.addEventListener("click", (e) => {
+        const action = e.target.closest("[data-action]")?.dataset.action;
+        if (action) handleAction(action);
+        const screen = e.target.closest("[data-screen]")?.dataset.screen;
+        if (screen) showScreen(screen);
+        const tab = e.target.closest("[data-tab]")?.dataset.tab;
+        if (tab) {
+          state.activeTab = tab;
+          $$(".side-link").forEach((b) =>
+            b.classList.toggle("active", b.dataset.tab === tab),
+          );
+          if (tab === "departments")
+            toast("Choose any room on the map to add it to your visit.");
+          if (tab === "map")
+            $("#store-map").scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+        }
+      });
+      $("#mission-grid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-mission]");
+        if (!card) return;
+        state.mission = card.dataset.mission;
+        $$(".mission-card").forEach((item) =>
+          item.classList.toggle("selected", item === card),
+        );
+      });
+      $$("[data-adjust]").forEach((button) =>
+        button.addEventListener("click", () =>
+          adjustJourney(button.dataset.adjust),
+        ),
+      );
+      $("#zoom-in").addEventListener("click", () => zoomMap(1.12));
+      $("#zoom-out").addEventListener("click", () => zoomMap(0.89));
+      function zoomMap(factor) {
+        state.zoom = Math.max(0.83, Math.min(1.35, state.zoom * factor));
+        $("#store-map").style.transform = `scale(${state.zoom})`;
+      }
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") $$("dialog[open]").forEach((d) => d.close());
+      });
+
+      /* A lightweight Three.js exterior made from simple store forms. */
+      let renderer,
+        scene,
+        camera,
+        doorLeft,
+        doorRight,
+        entranceReady = false,
+        entranceTarget = 0,
+        entranceCallback = null,
+        clock;
+      function buildEntrance() {
+        const canvas = $("#store-canvas");
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true,
+          });
+        } catch {
+          return;
+        }
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x7895a4, 28, 86);
+        camera = new THREE.PerspectiveCamera(
+          36,
+          innerWidth / innerHeight,
+          0.1,
+          160,
+        );
+        camera.position.set(18, 8, 27);
+        camera.lookAt(0, 4, 0);
+        clock = new THREE.Clock();
+        scene.add(new THREE.HemisphereLight(0xddeeff, 0x5d6c77, 2.1));
+        const sun = new THREE.DirectionalLight(0xfff2d6, 3.1);
+        sun.position.set(-12, 23, 16);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        scene.add(sun);
+        const material = (color, roughness = 0.8, metalness = 0) =>
+          new THREE.MeshStandardMaterial({ color, roughness, metalness });
+        const blue = material(0x0750ad, 0.65),
+          yellow = material(0xffda1a, 0.58),
+          glass = new THREE.MeshPhysicalMaterial({
+            color: 0x9fced8,
+            roughness: 0.12,
+            metalness: 0.08,
+            transparent: true,
+            opacity: 0.43,
+            transmission: 0.25,
+          }),
+          concrete = material(0xc9c9bd, 0.94),
+          dark = material(0x3d4c50, 0.9),
+          wood = material(0x9b7958, 0.84),
+          fabric = material(0x72897c, 0.96),
+          green = material(0x587763, 0.92);
+        function mesh(geo, mat, x, y, z, parent = scene) {
+          const m = new THREE.Mesh(geo, mat);
+          m.position.set(x, y, z);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          parent.add(m);
+          return m;
+        }
+        mesh(
+          new THREE.PlaneGeometry(160, 100),
+          material(0x94a6a0, 1),
+          0,
+          -0.12,
+          -20,
+        ).rotation.x = -Math.PI / 2;
+        mesh(new THREE.BoxGeometry(56, 1, 26), concrete, 0, -0.65, -8);
+        mesh(new THREE.BoxGeometry(52, 18, 4), blue, -17, 8, -13);
+        mesh(new THREE.BoxGeometry(18, 18, 4), blue, 17, 8, -13);
+        mesh(new THREE.BoxGeometry(16, 6, 4), blue, 0, 15, -13);
+        mesh(new THREE.BoxGeometry(8, 0.25, 0.25), yellow, 0, 17, -10.8);
+        mesh(new THREE.BoxGeometry(0.25, 2, 0.25), yellow, -3.8, 16, -10.8);
+        mesh(new THREE.BoxGeometry(0.25, 2, 0.25), yellow, 3.8, 16, -10.8);
+        mesh(new THREE.BoxGeometry(3.6, 12, 0.38), dark, -7, 6, -10.75);
+        mesh(new THREE.BoxGeometry(3.6, 12, 0.38), dark, 7, 6, -10.75);
+        mesh(new THREE.BoxGeometry(0.32, 12, 0.5), yellow, 0, 6, -10.5);
+        doorLeft = new THREE.Group();
+        doorRight = new THREE.Group();
+        doorLeft.position.set(-0.16, 0, -10.35);
+        doorRight.position.set(0.16, 0, -10.35);
+        scene.add(doorLeft, doorRight);
+        mesh(new THREE.BoxGeometry(3.8, 10, 0.17), glass, 1.9, 5, 0, doorLeft);
+        mesh(
+          new THREE.BoxGeometry(3.8, 10, 0.17),
+          glass,
+          -1.9,
+          5,
+          0,
+          doorRight,
+        );
+        mesh(new THREE.BoxGeometry(0.1, 2, 0.22), yellow, 3.2, 4, 0, doorLeft);
+        mesh(
+          new THREE.BoxGeometry(0.1, 2, 0.22),
+          yellow,
+          -3.2,
+          4,
+          0,
+          doorRight,
+        );
+        // Warmly lit room vignette visible just inside the glass.
+        mesh(new THREE.BoxGeometry(19, 0.35, 13), wood, 0, 0.15, -22);
+        mesh(new THREE.BoxGeometry(19, 8, 0.3), material(0xe2dbcc), 0, 4, -28);
+        mesh(new THREE.BoxGeometry(9, 2.6, 1.6), fabric, -1, 1.55, -25);
+        mesh(
+          new THREE.BoxGeometry(9, 0.4, 1.7),
+          material(0x536d61),
+          -1,
+          0.2,
+          -25,
+        );
+        mesh(new THREE.BoxGeometry(3, 0.25, 2.3), wood, 6, 0.7, -23);
+        mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.6, 12), wood, 8, 1.4, -22);
+        mesh(
+          new THREE.CylinderGeometry(1.1, 0.18, 0.65, 24),
+          yellow,
+          8,
+          2.65,
+          -22,
+        );
+        mesh(new THREE.BoxGeometry(4, 3, 0.2), wood, -7, 5, -27);
+        mesh(
+          new THREE.PlaneGeometry(3.4, 2.4),
+          material(0xb8c8b5),
+          -7,
+          5,
+          -26.88,
+        );
+        for (let i = 0; i < 4; i++) {
+          mesh(
+            new THREE.CylinderGeometry(0.08, 0.1, 3, 8),
+            green,
+            10 + i * 0.48,
+            1.55,
+            -25,
+          );
+          mesh(
+            new THREE.SphereGeometry(0.52, 10, 8),
+            green,
+            10 + i * 0.48,
+            3.2 + (i % 2) * 0.4,
+            -25,
+          );
+        }
+        // Foreground pavers and planting beds establish scale and depth.
+        for (let i = 0; i < 8; i++) {
+          const x = (i - 3.5) * 5;
+          mesh(
+            new THREE.BoxGeometry(4.8, 0.12, 4.4),
+            i % 2 ? material(0xd3d1c5) : material(0xb8b6ac),
+            x,
+            -0.02,
+            1,
+          );
+        }
+        for (const x of [-28, 28]) {
+          mesh(new THREE.BoxGeometry(6, 1, 25), green, x, 0.35, -4);
+          for (let i = 0; i < 6; i++)
+            mesh(
+              new THREE.SphereGeometry(1.1, 10, 8),
+              i % 2 ? green : material(0x6f866f),
+              x + (i % 2) * 1.4,
+              1.3,
+              -12 + i * 3,
+            );
+        }
+        // Blue roadside pylons and warm signage.
+        mesh(new THREE.BoxGeometry(7, 10, 1.4), blue, -33, 5, -5);
+        mesh(new THREE.BoxGeometry(4.8, 0.2, 0.15), yellow, -33, 7, -4.2);
+        mesh(new THREE.BoxGeometry(0.2, 1.3, 0.15), yellow, -35.3, 6.35, -4.2);
+        mesh(new THREE.BoxGeometry(0.2, 1.3, 0.15), yellow, -30.7, 6.35, -4.2);
+        entranceReady = true;
+        resizeRenderer();
+        window.addEventListener("resize", resizeRenderer);
+        const pointer = { x: 0, y: 0 };
+        window.addEventListener("pointermove", (e) => {
+          pointer.x = e.clientX / innerWidth - 0.5;
+          pointer.y = e.clientY / innerHeight - 0.5;
+        });
+        function frame() {
+          requestAnimationFrame(frame);
+          if (!renderer) return;
+          const t = clock.getElapsedTime();
+          if (entranceReady) {
+            camera.position.x = THREE.MathUtils.damp(
+              camera.position.x,
+              18 + pointer.x * 1.5,
+              1.7,
+              0.016,
+            );
+            if (entranceTarget === 0) {
+              camera.position.z = THREE.MathUtils.damp(
+                camera.position.z,
+                27 + Math.sin(t * 0.2) * 0.3,
+                1.3,
+                0.016,
+              );
+              camera.position.y = THREE.MathUtils.damp(
+                camera.position.y,
+                8 + pointer.y * -0.7,
+                1.3,
+                0.016,
+              );
+              doorLeft.rotation.y = THREE.MathUtils.damp(
+                doorLeft.rotation.y,
+                0,
+                0.08,
+                0.016,
+              );
+              doorRight.rotation.y = THREE.MathUtils.damp(
+                doorRight.rotation.y,
+                0,
+                0.08,
+                0.016,
+              );
+            } else {
+              camera.position.lerp(new THREE.Vector3(0, 5.3, 2.6), 0.018);
+              camera.lookAt(0, 4, -17);
+              doorLeft.rotation.y = THREE.MathUtils.damp(
+                doorLeft.rotation.y,
+                0.96,
+                0.07,
+                0.016,
+              );
+              doorRight.rotation.y = THREE.MathUtils.damp(
+                doorRight.rotation.y,
+                -0.96,
+                0.07,
+                0.016,
+              );
+            }
+            if (entranceTarget === 0) camera.lookAt(0, 4, -15);
+            renderer.render(scene, camera);
+          }
+        }
+        frame();
+      }
+      function resizeRenderer() {
+        if (!renderer || !camera) return;
+        const canvas = $("#store-canvas");
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      function animateEntrance(callback) {
+        if (!renderer) {
+          callback();
+          return;
+        }
+        entranceTarget = 1;
+        entranceCallback = callback;
+        $("#topbar").classList.add("solid");
+        $("#store-canvas").classList.add("entering");
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setTimeout(
+          () => {
+            entranceCallback?.();
+            entranceCallback = null;
+          },
+          reduced ? 80 : 1650,
+        );
+      }
+      function startWalk() {
+        const walk = $("#walkthrough");
+        walk.classList.add("active");
+        document.body.classList.add("walking-store");
+        updateNuriGuide("page");
+        if (walkRenderer && walkCamera) {
+          walkRenderer.setSize(innerWidth, innerHeight, false);
+          walkCamera.aspect = innerWidth / innerHeight;
+          walkCamera.updateProjectionMatrix();
+          if (nori) {
+            walkCamera.position.set(nori.position.x, 4.2, nori.position.z + 9);
+            walkCamera.lookAt(nori.position.x, 1.9, nori.position.z - 2);
+            walkRenderer.render(walkScene, walkCamera);
+          }
+        }
+      }
+      function leaveWalk() {
+        $("#walkthrough").classList.remove("active");
+        document.body.classList.remove("walking-store");
+        showScreen("mission");
+      }
+      function holdMove(direction, event) {
+        event.preventDefault();
+        walkHold = direction;
+      }
+      function releaseMove(event) {
+        walkHold = null;
+      }
+      function initWalk() {
+        const canvas = $("#walk-canvas");
+        try {
+          walkRenderer = new THREE.WebGLRenderer({
+            canvas,
+            antialias: true,
+            alpha: false,
+          });
+        } catch {
+          return;
+        }
+        walkRenderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+        walkRenderer.shadowMap.enabled = true;
+        walkRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        walkRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        walkScene = new THREE.Scene();
+        walkScene.background = new THREE.Color(0xbac9c6);
+        walkScene.fog = new THREE.Fog(0xbac9c6, 36, 85);
+        walkCamera = new THREE.PerspectiveCamera(
+          62,
+          innerWidth / innerHeight,
+          0.1,
+          120,
+        );
+        walkClock = new THREE.Clock();
+        walkScene.add(new THREE.HemisphereLight(0xe7f2ff, 0x716a59, 2.1));
+        const sun = new THREE.DirectionalLight(0xffedcf, 3.2);
+        sun.position.set(-12, 19, 12);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        walkScene.add(sun);
+        for (const [x, z] of [
+          [-9, -8],
+          [0, -8],
+          [9, -8],
+          [-9, 6],
+          [0, 6],
+          [9, 6],
+        ]) {
+          const light = new THREE.PointLight(0xfff0d6, 45, 21);
+          light.position.set(x, 7, z);
+          walkScene.add(light);
+          const lamp = new THREE.Mesh(
+            new THREE.BoxGeometry(2.1, 0.12, 0.6),
+            new THREE.MeshBasicMaterial({ color: 0xffedbf }),
+          );
+          lamp.position.set(x, 7.9, z);
+          walkScene.add(lamp);
+        }
+        const mat = (c, r = 0.8) =>
+          new THREE.MeshStandardMaterial({ color: c, roughness: r });
+        const mats = {
+          floor: mat(0xb9a98f),
+          wall: mat(0xe7e4d9),
+          blue: mat(0x0751ae),
+          yellow: mat(0xffda1a),
+          wood: mat(0x9c7957),
+          sofa: mat(0x71877a),
+          cloth: mat(0xd1c7b2),
+          green: mat(0x4c7255),
+          white: mat(0xf5f3ec),
+          dark: mat(0x384650),
+          pink: mat(0xb77c70),
+        };
+        const box = (w, h, d, m, x, y, z, parent = walkScene) => {
+          const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+          o.position.set(x, y, z);
+          o.castShadow = true;
+          o.receiveShadow = true;
+          parent.add(o);
+          return o;
+        };
+        const sphere = (r, m, x, y, z, parent = walkScene) => {
+          const o = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), m);
+          o.position.set(x, y, z);
+          o.castShadow = true;
+          parent.add(o);
+          return o;
+        };
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(54, 58),
+          mats.floor,
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        walkScene.add(floor);
+        box(54, 10, 0.5, mats.wall, 0, 5, -28);
+        box(0.5, 10, 58, mats.wall, -27, 5, 0);
+        box(0.5, 10, 58, mats.wall, 27, 5, 0);
+        box(17, 10, 0.5, mats.blue, -18.5, 5, 28);
+        box(17, 10, 0.5, mats.blue, 18.5, 5, 28);
+        box(20, 0.3, 0.4, mats.yellow, 0, 9.2, 27.7);
+        // Living-room vignette and layered furniture.
+        box(8, 0.45, 2.8, mats.sofa, -9, 0.85, -6);
+        box(8, 1.25, 0.55, mats.sofa, -9, 1.55, -7.2);
+        box(0.6, 1.2, 3.4, mats.sofa, -13, 1.2, -6);
+        box(0.6, 1.2, 3.4, mats.sofa, -5, 1.2, -6);
+        box(2, 0.28, 1.5, mats.wood, -15, 0.55, -4);
+        const lampStem = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.08, 2.5, 10),
+          mats.dark,
+        );
+        lampStem.position.set(-15, 1.8, -3);
+        walkScene.add(lampStem);
+        sphere(0.62, mats.yellow, -15, 3.2, -3);
+        box(5, 0.18, 3, mats.cloth, -9, 0.04, -5);
+        box(2, 0.45, 1.2, mats.wood, -2, 0.55, -5);
+        box(0.2, 2.1, 0.2, mats.wood, -2.8, 1.6, -5.4);
+        box(0.2, 2.1, 0.2, mats.wood, -1.2, 1.6, -5.4);
+        // Bedroom display, bedside cabinet and soft linen.
+        box(8, 0.55, 5, mats.wood, 11, 0.65, -17);
+        box(7, 0.24, 4.3, mats.white, 11, 1.05, -17);
+        box(7, 0.18, 1.15, mats.pink, 11, 1.25, -15.7);
+        box(1, 0.5, 1.2, mats.white, 9, 1.5, -17);
+        box(1, 0.5, 1.2, mats.white, 12, 1.5, -17);
+        box(2, 1.3, 1.7, mats.wood, 16, 0.7, -13);
+        box(1, 0.1, 1, mats.yellow, 16, 1.42, -13);
+        // Kitchen island, cabinetry and dining setting.
+        box(9, 3, 0.7, mats.blue, -10, 1.5, -22);
+        box(9, 0.18, 1.5, mats.white, -10, 3.08, -21.7);
+        for (let i = 0; i < 4; i++) {
+          box(1.8, 1.4, 0.08, mats.white, -13.2 + i * 2.15, 1.8, -21.58);
+          box(0.7, 0.08, 0.08, mats.dark, -13.2 + i * 2.15, 1.4, -21.48);
+        }
+        box(6, 1, 0.5, mats.wood, 9, 0.85, 1);
+        for (const x of [7, 11])
+          for (const z of [-0.7, 2.7]) {
+            box(0.8, 0.8, 0.8, mats.wood, x, 0.4, z);
+            box(0.75, 0.1, 0.75, mats.sofa, x, 0.85, z);
+          }
+        // Long shelving bays dressed with books, boxes and plants.
+        for (const side of [-1, 1])
+          for (let bay = 0; bay < 4; bay++) {
+            const x = side * (21.5 - bay * 0.15),
+              z = -19 + bay * 10;
+            box(3.5, 5, 0.35, mats.wood, x, 2.5, z);
+            for (const y of [1, 2.45, 3.9]) {
+              box(3.5, 0.12, 1.5, mats.dark, x, y, z + 1);
+              for (let k = 0; k < 4; k++)
+                box(
+                  0.56,
+                  0.55,
+                  0.7,
+                  [mats.yellow, mats.white, mats.blue, mats.pink][
+                    (bay + k) % 4
+                  ],
+                  x - 1.25 + k * 0.8,
+                  y + 0.33,
+                  z + 1.1,
+                );
+            }
+          }
+        // Indoor greenery and original Nori guide character.
+        for (const [x, z] of [
+          [-17, 8],
+          [17, -3],
+          [3, -13],
+          [19, 12],
+        ]) {
+          const pot = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.45, 0.6, 0.8, 16),
+            mats.wood,
+          );
+          pot.position.set(x, 0.4, z);
+          walkScene.add(pot);
+          for (let i = 0; i < 5; i++) {
+            const leaf = new THREE.Mesh(
+              new THREE.SphereGeometry(0.48, 12, 10),
+              mats.green,
+            );
+            leaf.position.set(x + (i - 2) * 0.28, 1.5 + (i % 2) * 0.35, z);
+            leaf.scale.set(0.65, 1.45, 0.6);
+            walkScene.add(leaf);
+          }
+        }
+        nori = new THREE.Group();
+        const torso = new THREE.Mesh(
+          new THREE.CapsuleGeometry(0.58, 0.95, 6, 12),
+          mats.blue,
+        );
+        torso.position.y = 1.18;
+        torso.castShadow = true;
+        nori.add(torso);
+        const head = sphere(0.72, mats.yellow, 0, 2.35, 0, nori);
+        head.material = mat(0xffd928, 0.55);
+        for (const x of [-0.25, 0.25])
+          sphere(0.075, mats.dark, x, 2.42, -0.64, nori);
+        const smile = new THREE.Mesh(
+          new THREE.TorusGeometry(0.16, 0.025, 8, 18, Math.PI),
+          mats.dark,
+        );
+        smile.position.set(0, 2.17, -0.68);
+        smile.rotation.z = Math.PI;
+        nori.add(smile);
+        for (const side of [-1, 1]) {
+          const arm = new THREE.Mesh(
+            new THREE.CapsuleGeometry(0.14, 0.5, 4, 8),
+            mats.blue,
+          );
+          arm.position.set(side * 0.72, 1.42, 0);
+          arm.rotation.z = side * -0.35;
+          arm.name = side < 0 ? "leftArm" : "rightArm";
+          nori.add(arm);
+          const foot = new THREE.Mesh(
+            new THREE.CapsuleGeometry(0.16, 0.32, 4, 8),
+            mats.dark,
+          );
+          foot.position.set(side * 0.3, 0.18, 0);
+          nori.add(foot);
+        }
+        nori.position.set(0, 0, 7);
+        walkScene.add(nori);
+        walkRenderer.setSize(innerWidth, innerHeight, false);
+        walkCamera.aspect = innerWidth / innerHeight;
+        walkCamera.updateProjectionMatrix();
+        window.addEventListener("resize", () => {
+          if (!walkRenderer) return;
+          walkRenderer.setSize(innerWidth, innerHeight, false);
+          walkCamera.aspect = innerWidth / innerHeight;
+          walkCamera.updateProjectionMatrix();
+        });
+        canvas.addEventListener("pointerdown", (e) => {
+          walkDragging = true;
+          lastPointer = { x: e.clientX, y: e.clientY };
+          canvas.setPointerCapture(e.pointerId);
+        });
+        canvas.addEventListener("pointerup", () => (walkDragging = false));
+        canvas.addEventListener("pointermove", (e) => {
+          if (!walkDragging) return;
+          walkYaw -= (e.clientX - lastPointer.x) * 0.004;
+          lastPointer = { x: e.clientX, y: e.clientY };
+        });
+        document.addEventListener("keydown", (e) => {
+          if (!$("#walkthrough").classList.contains("active")) return;
+          const k = e.key.toLowerCase();
+          if (
+            [
+              "w",
+              "a",
+              "s",
+              "d",
+              "arrowup",
+              "arrowdown",
+              "arrowleft",
+              "arrowright",
+            ].includes(k)
+          ) {
+            walkKeys[k] = true;
+            e.preventDefault();
+          }
+        });
+        document.addEventListener(
+          "keyup",
+          (e) => (walkKeys[e.key.toLowerCase()] = false),
+        );
+        $$("[data-move]").forEach((b) => {
+          b.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            walkHold = b.dataset.move;
+          });
+          ["pointerup", "pointerleave", "pointercancel"].forEach((type) =>
+            b.addEventListener(type, () => (walkHold = null)),
+          );
+        });
+        function tickWalk() {
+          requestAnimationFrame(tickWalk);
+          if (!walkRenderer) return;
+          const dt = Math.min(walkClock.getDelta(), 0.045),
+            active = $("#walkthrough").classList.contains("active");
+          if (active && nori) {
+            const forward =
+                walkKeys.w || walkKeys.arrowup || walkHold === "forward",
+              back = walkKeys.s || walkKeys.arrowdown || walkHold === "back",
+              left = walkKeys.a || walkKeys.arrowleft || walkHold === "left",
+              right = walkKeys.d || walkKeys.arrowright || walkHold === "right";
+            let dx = 0,
+              dz = 0;
+            if (forward) {
+              dx -= Math.sin(walkYaw);
+              dz -= Math.cos(walkYaw);
+            }
+            if (back) {
+              dx += Math.sin(walkYaw);
+              dz += Math.cos(walkYaw);
+            }
+            if (left) {
+              dx -= Math.cos(walkYaw);
+              dz += Math.sin(walkYaw);
+            }
+            if (right) {
+              dx += Math.cos(walkYaw);
+              dz -= Math.sin(walkYaw);
+            }
+            const moving = dx !== 0 || dz !== 0;
+            if (moving) {
+              const len = Math.hypot(dx, dz);
+              nori.position.x = Math.max(
+                -23,
+                Math.min(23, nori.position.x + (dx / len) * dt * 6),
+              );
+              nori.position.z = Math.max(
+                -24,
+                Math.min(24, nori.position.z + (dz / len) * dt * 6),
+              );
+              nori.rotation.y = walkYaw;
+              nori.position.y =
+                0.04 + Math.abs(Math.sin(walkClock.elapsedTime * 10)) * 0.08;
+            }
+            for (const arm of nori.children.filter((c) =>
+              c.name?.includes("Arm"),
+            ))
+              arm.rotation.z =
+                (arm.name === "leftArm" ? -1 : 1) *
+                (-0.35 +
+                  (moving ? Math.sin(walkClock.elapsedTime * 10) * 0.35 : 0));
+            const targetX = nori.position.x + Math.sin(walkYaw) * 9,
+              targetZ = nori.position.z + Math.cos(walkYaw) * 9;
+            walkCamera.position.lerp(
+              new THREE.Vector3(targetX, 4.2, targetZ),
+              1 - Math.exp(-dt * 4),
+            );
+            walkCamera.lookAt(
+              nori.position.x + Math.sin(walkYaw) * -2,
+              1.9,
+              nori.position.z + Math.cos(walkYaw) * -2,
+            );
+          }
+          if (active) walkRenderer.render(walkScene, walkCamera);
+        }
+        tickWalk();
+      }
+      restore();
+      initWalk();
+      $("#walk-exit").addEventListener("click", leaveWalk);
+      $("#walk-continue").addEventListener("click", leaveWalk);
+      if (state.route.length && state.index >= state.route.length) {
+        state.index = state.route.length - 1;
+      }
+      if (state.mission && !missionRoutes[state.mission])
+        state.mission = "quick";
+      if ($("#duration")) $("#duration").value = state.duration || "60";
+      $$(".mission-card").forEach((c) =>
+        c.classList.toggle("selected", c.dataset.mission === state.mission),
+      );
+      buildEntrance();
+      if (state.route.length) renderMap();
+    </script>
+  </body>
+</html>
